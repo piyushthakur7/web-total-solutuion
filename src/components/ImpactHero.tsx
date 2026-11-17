@@ -12,6 +12,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { codeLines } from "./StudioPrimitives";
+import { SUPPORT_PERIOD } from "../siteContent";
 
 const services = [
   {
@@ -51,7 +52,7 @@ const services = [
   },
   {
     title: "Launch & support",
-    detail: "30 days included",
+    detail: `${SUPPORT_PERIOD} included`,
     icon: Rocket,
     href: "/contact",
     position: "launch",

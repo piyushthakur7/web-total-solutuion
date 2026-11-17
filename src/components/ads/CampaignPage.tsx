@@ -4,7 +4,7 @@ import PricingMarketSwitch from '../PricingMarket';
 import Image from 'next/image';
 import { ArrowDown, ArrowUpRight, BedDouble, Blocks, Building2, Check, CheckCheck, Gauge, Globe2, GraduationCap, HeartPulse, House, Layers3, LayoutTemplate, MessageCircle, MonitorSmartphone, MousePointer2, Phone, Ruler, Search, ShieldCheck, ShoppingBag } from 'lucide-react';
 import { ADS_CTA, ADS_FAQS, ADS_WHATSAPP, ADS_WEBSITE_TYPES } from '../../adsLanding';
-import { PHONE_DISPLAY, PHONE_HREF, STUDIO_STATS, LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, CUSTOM_PRODUCT_PACKAGE, SUPPORT_TERM, revisionLabel } from '../../siteContent';
+import { PHONE_DISPLAY, PHONE_HREF, STUDIO_STATS, LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, CUSTOM_PRODUCT_PACKAGE, SUPPORT_PERIOD, SUPPORT_TERM, revisionLabel } from '../../siteContent';
 import { WORK_CASE_STUDIES } from '../../work';
 import CampaignForm from './CampaignForm';
 import WhatsAppIcon from '../WhatsAppIcon';
@@ -12,12 +12,12 @@ import { CampaignHeader, CampaignFooter } from './CampaignChrome';
 import styles from './campaign.module.css';
 
 const features = [
-  { icon: LayoutTemplate, title: 'A professional first impression', text: 'Clear layouts that introduce your business and make your services easy to understand.' },
-  { icon: MonitorSmartphone, title: 'Made for every screen', text: 'A responsive experience for customers on a phone, tablet or desktop.' },
-  { icon: Search, title: 'A search-friendly foundation', text: 'Page titles, headings and a sensible structure to help search engines read your website.' },
-  { icon: MessageCircle, title: 'One tap to WhatsApp', text: 'Give visitors a direct way to start a conversation with your business.' },
-  { icon: Gauge, title: 'Built to load efficiently', text: 'Optimised images and considered code that keep the experience moving.' },
-  { icon: MousePointer2, title: 'An easier way to enquire', text: 'Clear calls to action and contact forms that connect visitors with your team.' },
+  { icon: LayoutTemplate, title: 'A website that looks good', text: 'Show customers what you do and the services you offer.' },
+  { icon: MonitorSmartphone, title: 'Works on phones and computers', text: 'Your website is easy to use on a phone, tablet or computer.' },
+  { icon: Search, title: 'Set up for Google', text: 'Clear page titles and headings help Google understand what your website is about.' },
+  { icon: MessageCircle, title: 'Chat on WhatsApp', text: 'Customers can tap a button to message your business on WhatsApp.' },
+  { icon: Gauge, title: 'Pages that load quickly', text: 'We keep images and files small so your pages open quickly.' },
+  { icon: MousePointer2, title: 'Easy to contact you', text: 'Simple buttons and forms help customers call you or send a message.' },
 ];
 const process = [
   ['Tell us what you need', 'A conversation about your business, audience and website requirements.'],
@@ -66,12 +66,19 @@ export default async function CampaignPage({ preview }: { preview: boolean }) {
         <div className={styles.showcaseBadge}><span><MonitorSmartphone size={23} strokeWidth={1.6} aria-hidden="true" /></span><div><strong>Made for every screen.</strong><p>A considered experience, at every size.</p></div><Check size={17} aria-hidden="true" /></div>
         <p className={styles.showcaseCaption}>FlowPay · Design reference</p>
       </div>
-    </div></section>
+    </div>
+      <ul className={`${styles.container} ${styles.offerHighlights}`} aria-label="Website package highlights">
+        <li><LayoutTemplate size={21} strokeWidth={1.6} aria-hidden="true" /><span>A custom website, built for you</span></li>
+        <li><MousePointer2 size={21} strokeWidth={1.6} aria-hidden="true" /><span>Turn visitors into enquiries</span></li>
+        <li><ShieldCheck size={21} strokeWidth={1.6} aria-hidden="true" /><span>Your website. You own it.</span></li>
+        <li><MessageCircle size={21} strokeWidth={1.6} aria-hidden="true" /><span>{SUPPORT_PERIOD} of support included</span></li>
+      </ul>
+    </section>
 
     <section className={styles.trust} aria-label="About our studio"><div className={styles.container}><p>A small studio.<br /><strong>A proven body of work.</strong></p>{STUDIO_STATS.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}<a href="#work">See the work <ArrowDown size={17} /></a></div></section>
 
-    <section className={`${styles.section} ${styles.container}`} aria-labelledby="features-title"><div className={styles.sectionHeading}><div><p className={styles.kicker}>BUILT AROUND YOUR BUSINESS</p><h2 id="features-title">Everything your business<br className={styles.desktopBreak} /> needs to go online.</h2></div><p>A website should do more than look good. It should help the right people understand your business and take the next step.</p></div>
-      <div className={styles.featureGrid}>{features.map(({ icon: Icon, title, text }, i) => <article className={styles.feature} key={title}><div className={styles.featureTop}><Icon size={23} strokeWidth={1.5} aria-hidden="true" /><span>0{i + 1}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div><p className={styles.scopeNote}>Features are available according to your agreed scope. Your written quote confirms exactly what is included.</p>
+    <section className={`${styles.section} ${styles.container}`} aria-labelledby="features-title"><div className={styles.sectionHeading}><div><p className={styles.kicker}>MADE FOR YOUR BUSINESS</p><h2 id="features-title">Everything your business<br className={styles.desktopBreak} /> needs to go online.</h2></div><p>Help customers understand what you do, see your services and get in touch with you.</p></div>
+      <div className={styles.featureGrid}>{features.map(({ icon: Icon, title, text }, i) => <article className={styles.feature} key={title}><div className={styles.featureTop}><Icon size={23} strokeWidth={1.5} aria-hidden="true" /><span>0{i + 1}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div><p className={styles.scopeNote}>Your written quote lists the features included in your website.</p>
     </section>
 
     <section className={styles.industries}><div className={styles.container}><div><p className={styles.kicker}>A WEBSITE THAT FITS</p><h2>Different businesses.<br />The same attention to detail.</h2><p>From your first business website to a custom build, we start with what your customers need.</p></div><ul>{ADS_WEBSITE_TYPES.map((type, i) => { const Icon = industryIcons[i]; return <li key={type}><Icon size={20} strokeWidth={1.5} aria-hidden="true" />{type}</li>; })}</ul></div></section>

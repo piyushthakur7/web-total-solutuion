@@ -1,5 +1,5 @@
 /** Law-firm scope and delivery terms use the studio's shared package and care prices. */
-import { STARTUP_GROWTH_PACKAGE, SUPPORT_DETAIL, CARE_PLANS, formatUsd } from './siteContent';
+import { STARTUP_GROWTH_PACKAGE, SUPPORT_PERIOD, SUPPORT_DETAIL, CARE_PLANS, formatUsd } from './siteContent';
 
 export const LAW_FIRM_PAGE = {
   slug: 'law-firm-websites',
@@ -137,7 +137,7 @@ export const LAW_FIRM_PAGE = {
       step: '05',
       title: 'Launch and support',
       description:
-        'We handle go-live and support you for 30 days. The optional care plan covers the site after that.',
+        `We handle go-live and support you for ${SUPPORT_PERIOD}. The optional care plan covers the site after that.`,
     },
   ],
   faqs: [

@@ -117,8 +117,8 @@ export const NEXT_STEPS = [
 /* -------------------------------------------------------------------------- */
 
 /** The support period included with every website package. */
-export const SUPPORT_DAYS = 30;
-export const SUPPORT_TERM = `${SUPPORT_DAYS} days of post-launch support`;
+export const SUPPORT_PERIOD = '1 year';
+export const SUPPORT_TERM = `${SUPPORT_PERIOD} of post-launch support`;
 
 export const OWNERSHIP_TERM =
   'You own the domain, hosting account, content and source code of the delivered website.';

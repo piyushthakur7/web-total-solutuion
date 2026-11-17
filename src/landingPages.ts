@@ -10,7 +10,7 @@
  * international visitors. Final quotes follow a scope review.
  */
 
-import { Faq, SUPPORT_DETAIL, LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, CUSTOM_PRODUCT_PACKAGE, formatUsd } from './siteContent';
+import { Faq, SUPPORT_PERIOD, SUPPORT_DETAIL, LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, CUSTOM_PRODUCT_PACKAGE, formatUsd } from './siteContent';
 import { ProjectType } from './lead';
 import { HERO_IMAGES } from './stockImages';
 import { Evidence } from './components/EvidenceBlock';
@@ -81,7 +81,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Office', value: 'Pachpota, Garia, Kolkata 700152' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
       { label: 'Design', value: 'Approved before development' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'A Kolkata business we built for',
@@ -211,7 +211,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Office', value: 'Rohini Sector 19, Delhi 110042' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
       { label: 'Design', value: 'Approved before development' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'Delhi NCR businesses we built for',
@@ -259,7 +259,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
           { title: 'Who owns the domain and code?', description: 'They should be registered to your business, not held in the agency’s account.' },
           { title: 'What exactly is included?', description: 'A page count, a feature list and who supplies the content.' },
           { title: 'What search setup is done?', description: 'Metadata, sitemap and Search Console at minimum.' },
-          { title: 'How long does support last?', description: 'And what it covers. Ours is 30 days of fixes, small content changes and technical help.' },
+          { title: 'How long does support last?', description: `And what it covers. Ours is ${SUPPORT_PERIOD} of fixes, small content changes and technical help.` },
         ],
       },
     ],
@@ -328,7 +328,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Offices', value: 'Kolkata and Delhi' },
       { label: 'Pricing', value: 'Written quote after scope review' },
       { label: 'Ownership', value: 'Domain, hosting and code in your name' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'Work you can open and check',
@@ -362,7 +362,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
           { title: 'Responsive build', description: 'Mobile-first pages with forms and the integrations in the scope.' },
           { title: 'Search setup', description: 'Metadata, structured data, sitemap, analytics and Search Console.' },
           { title: 'Launch in your accounts', description: 'Domain, hosting and SSL set up in your name, with the code handed over.' },
-          { title: 'Support', description: '30 days of fixes, small content changes and technical help.' },
+          { title: 'Support', description: `${SUPPORT_PERIOD} of fixes, small content changes and technical help.` },
         ],
         note: 'Copywriting, e-commerce, a CMS and third-party integrations are added where the scope calls for them.',
       },
@@ -558,7 +558,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Package', value: `Startup Growth Site, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD` },
       { label: 'Revisions', value: '3 rounds' },
       { label: 'Timeline', value: 'Agreed after scope review' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'A business website, explained',
@@ -658,7 +658,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Starts with', value: 'A review of the current site' },
       { label: 'Pricing', value: 'Written quote after scope review' },
       { label: 'Launch', value: 'Built on a preview, switched after approval' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'About the examples on this page',
@@ -757,7 +757,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Examples', value: 'Saanshika Ethnics, Rentzora' },
       { label: 'Pricing', value: 'Written quote after scope review' },
       { label: 'Accounts', value: 'Gateway and store in your name' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'Two stores that are live today',
@@ -854,7 +854,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Studio', value: 'Offices in Kolkata and Delhi' },
       { label: 'Working with Mumbai', value: 'Remote: calls, WhatsApp and shared previews' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'Work of the kind Mumbai businesses commission',
@@ -970,7 +970,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Studio', value: 'Offices in Kolkata and Delhi' },
       { label: 'Working with Pune', value: 'Remote: calls, WhatsApp and shared previews' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'Work of the kind Pune companies commission',
@@ -1085,7 +1085,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Studio', value: 'Offices in Kolkata and Delhi' },
       { label: 'Working with Hyderabad', value: 'Remote: calls, WhatsApp and shared previews' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'A pharma website we built',
@@ -1201,7 +1201,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Studio', value: 'Offices in Kolkata and Delhi' },
       { label: 'Working with Bengaluru', value: 'Remote: calls, WhatsApp and shared previews' },
       { label: 'Startup packages', value: 'Published USD starting prices' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'A product we designed and built ourselves',
@@ -1322,7 +1322,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Nearest office', value: 'Rohini Sector 19, Delhi 110042' },
       { label: 'Working with Noida', value: 'Calls, WhatsApp and shared previews' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'Delhi NCR sites we built',
@@ -1370,7 +1370,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
           { title: 'Who owns the domain and code?', description: 'They should be registered to your business, not held in the agency’s account.' },
           { title: 'What is in scope?', description: 'A page count, a feature list and who supplies the content.' },
           { title: 'What search setup is done?', description: 'Metadata, sitemap and Search Console at minimum.' },
-          { title: 'How long does support last?', description: 'And what it covers. Ours is 30 days of fixes, small content changes and technical help.' },
+          { title: 'How long does support last?', description: `And what it covers. Ours is ${SUPPORT_PERIOD} of fixes, small content changes and technical help.` },
         ],
       },
     ],
@@ -1445,7 +1445,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Package', value: `Startup Growth Site, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD` },
       { label: 'Our own product', value: 'WTS CRM, at wtscrm.com' },
       { label: 'Stack', value: 'Next.js, React, TypeScript' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'We market a SaaS product of our own',
@@ -1669,7 +1669,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'For', value: 'Schools, institutes, academies and edtech' },
       { label: 'Main action', value: 'Admission enquiry, demo class or sign-up' },
       { label: 'Pricing', value: 'Written quote after scope review' },
-      { label: 'Support', value: '30 days after launch' },
+      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
     evidence: {
       heading: 'A school and a test platform, both live',

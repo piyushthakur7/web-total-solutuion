@@ -11,7 +11,7 @@
 .headerPhone,.headerWhatsapp{display:flex;align-items:center;gap:9px;min-height:44px}
 .headerWhatsapp{border:1px solid #c5d7ce;border-radius:999px;padding:11px 21px;color:#1c6142;background:#f6fbf8;transition:background .2s}
 .hero{position:relative;background:radial-gradient(ellipse at 90% 40%,#dfeef9 0%,transparent 48%),linear-gradient(110deg,#fcfdfd,#f0f6fb);border-bottom:1px solid var(--line)}
-.heroGrid{display:grid;grid-template-columns:.93fr 1.12fr;align-items:center;gap:64px;padding-block:70px 66px}
+.heroGrid{display:grid;grid-template-columns:.93fr 1.12fr;align-items:center;gap:64px;padding-block:70px 36px}
 .heroArtwork{position:relative;z-index:1;min-width:0;width:100%;margin-inline:auto;overflow:hidden;border:7px solid #fff;border-radius:20px;background:#f3f3f3;box-shadow:0 30px 60px -25px #17385355,0 0 0 1px #d5e0e8;transform:rotate(-3deg)}
 .heroArtworkImage{display:block;width:100%;height:auto;object-fit:contain}
 .eyebrow,.kicker{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--blue);line-height:1.5;margin-bottom:18px}
@@ -37,6 +37,10 @@
 .heroReassurance{display:flex;flex-wrap:wrap;gap:9px 17px;padding-top:21px;font-size:11px;font-weight:500;color:#4a6174}
 .heroReassurance>span{display:flex;align-items:center;gap:5px}
 .heroReassurance svg{color:var(--blue)}
+.offerHighlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:23px 0;margin-block:0;border-top:1px solid #d5e3ed}
+.offerHighlights li{display:flex;align-items:center;justify-content:center;gap:11px;min-width:0;padding:0 18px;font-size:14px;font-weight:600;line-height:1.5;text-align:center}
+.offerHighlights li+li{border-left:1px solid #d5e3ed}
+.offerHighlights svg{flex-shrink:0;color:var(--blue)}
 .trust{background:#fff;border-bottom:1px solid var(--line)}
 .trust>.container{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-block:32px}
 .trust p{font-size:13px;line-height:1.65;color:var(--muted)}
@@ -229,7 +233,7 @@
 @media(max-width:1150px){
  .container{width:calc(100% - 64px)}
  .headerActions{gap:20px}.headerNav{gap:18px;padding-right:20px}
- .headerPhone{font-size:12px}.heroGrid{gap:35px;padding-block:55px}
+ .headerPhone{font-size:12px}.heroGrid{gap:35px;padding-block:55px 32px}
  .hero h1{font-size:clamp(42px,4.9vw,57px)}.heroDescription{font-size:15px}
  .heroActions{gap:10px}.heroActions .primary,.heroActions .secondary{font-size:12px;padding-inline:16px}
  .showcaseHeading{font-size:8px}.showcaseHeading>span:last-child{display:none}
@@ -268,6 +272,10 @@
  .heroActions>.primary,.heroActions>.secondary{flex:1;padding:14px 10px;font-size:12px;min-height:52px;gap:8px}
  .offerNote{font-size:11px;line-height:1.7;margin-top:12px}
  .heroReassurance{font-size:10px;padding-top:16px;gap:9px 12px}.heroReassurance svg{width:13px}
+ .offerHighlights{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0;padding-block:21px}
+ .offerHighlights li{justify-content:flex-start;gap:8px;padding:0 12px;font-size:12px;text-align:left}
+ .offerHighlights li:nth-child(odd){border-left:0;padding-left:0}
+ .offerHighlights svg{width:18px;height:18px}
  .heroShowcase{padding:12px 4px 4px;max-width:600px;width:100%;margin-inline:auto}
  .showcaseHeading{font-size:8px;margin:0 1px 23px;letter-spacing:.07em}
  .showcaseHeading>span:last-child{display:block;font-size:7px}

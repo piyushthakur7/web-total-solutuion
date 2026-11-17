@@ -13,7 +13,7 @@ import {
   KeyRound,
   MessageSquare,
 } from "lucide-react";
-import { EMAIL, FOUNDER, LAW_FIRM_WHATSAPP_URL } from "../siteContent";
+import { EMAIL, FOUNDER, LAW_FIRM_WHATSAPP_URL, SUPPORT_TERM } from "../siteContent";
 import { PORTFOLIO_ITEMS } from "../data";
 import { LAW_FIRM_PAGE } from "../lawFirmPage";
 import { PageIntro, SectionHeading, TextLink } from "./StudioPrimitives";
@@ -97,7 +97,7 @@ export default async function InternationalView() {
                 `${page.offer.scope}, designed around your firm and practice areas`,
                 `A written scope and fixed quote in ${currency} before work begins`,
                 "Design approved by you before development",
-                "30 days of post-launch support",
+                SUPPORT_TERM,
               ].map((item) => (
                 <li
                   key={item}

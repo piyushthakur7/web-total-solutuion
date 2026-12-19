@@ -9,7 +9,7 @@ import {
   parseLeadPrefill,
   validateLead,
 } from '../src/lead';
-import { WEBSITE_PACKAGES } from '../src/siteContent';
+import { WEBSITE_PACKAGES, WEBSITE_STARTING_PRICE } from '../src/siteContent';
 import { SERVICES_DATA } from '../src/services';
 import { LANDING_PAGES } from '../src/landingPages';
 
@@ -39,7 +39,7 @@ test('payload keeps the capture-lead shape and sends an empty phone when omitted
 
 test('message carries the package and its price without inventing a budget', () => {
   const message = buildLeadMessage({ ...valid, packageSlug: 'startup-growth-site' }, 'Pricing');
-  assert.ok(message.includes('Package: Startup Growth Site (from $2,500 USD)'));
+  assert.ok(message.includes('Package: Startup Growth Site (from ₹6,999)'));
   assert.ok(!message.includes('Budget range'));
 });
 
@@ -61,13 +61,13 @@ test('unknown query values are ignored and free text is capped', () => {
   assert.equal(contactHref({ package: 'free-site' }), '/contact');
 });
 
-test('approved package starting prices are unchanged', () => {
+test('website packages share one starting price', () => {
   assert.deepEqual(
-    WEBSITE_PACKAGES.map((pkg) => [pkg.name, pkg.from]),
+    WEBSITE_PACKAGES.map((pkg) => [pkg.name, WEBSITE_STARTING_PRICE]),
     [
-      ['Landing Page Sprint', 1200],
-      ['Startup Growth Site', 2500],
-      ['Custom Product Website', 5000],
+      ['Landing Page Sprint', '₹6,999'],
+      ['Startup Growth Site', '₹6,999'],
+      ['Custom Product Website', '₹6,999'],
     ],
   );
 });

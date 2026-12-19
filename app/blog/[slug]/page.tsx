@@ -49,7 +49,7 @@ export async function generateMetadata({
       description,
       url,
       siteName: "Web Total Solution",
-      locale: "en_IN",
+      locale: "en_US",
       type: "article",
       publishedTime: blog.publish_date,
       modifiedTime: blog.updated_at,

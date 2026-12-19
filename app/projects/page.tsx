@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: url },
   openGraph: {
     type: 'website',
-    locale: 'en_IN',
+    locale: 'en_US',
     url,
     siteName: 'Web Total Solution',
     title: TITLE,
@@ -46,7 +46,7 @@ export default function Projects() {
             name: 'Products by Web Total Solution',
             description: DESCRIPTION,
             url,
-            inLanguage: 'en-IN',
+            inLanguage: 'en',
             isPartOf: {
               '@type': 'WebSite',
               name: 'Web Total Solution',
@@ -67,7 +67,7 @@ export default function Projects() {
             mainEntityOfPage: url,
             sameAs: project.siteUrl ? [project.siteUrl] : undefined,
             operatingSystem: 'Web',
-            inLanguage: 'en-IN',
+            inLanguage: 'en',
             featureList: PROJECT_PAGE_FEATURES.map((feature) => feature.title),
             audience: {
               '@type': 'BusinessAudience',

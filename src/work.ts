@@ -59,6 +59,11 @@ export interface WorkCaseStudy {
   engineering: string[];
   technology: string[];
   delivered: string[];
+  /**
+   * Results, only when measured or approved by the client. Say in the label how
+   * and when each was measured. The Outcome section is hidden while this is unset.
+   */
+  outcomes?: { value: string; label: string }[];
   /** Only ever a real, attributable client quote. */
   testimonial?: { quote: string; name: string; role: string };
   /** Noted under the gallery when images are not the thing itself. */
@@ -162,6 +167,11 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
     ],
     imageNote:
       'The screens on this page are taken from the public wtscrm.com website, which previews the application with demo data. They are not captures from inside a customer workspace.',
+    outcomes: [
+      { value: '100/100', label: 'Accessibility score, home page (Lighthouse, mobile, December 2026)' },
+      { value: '100/100', label: 'Best practices score, home page (Lighthouse, mobile, December 2026)' },
+      { value: '100/100', label: 'SEO score, home page (Lighthouse, mobile, December 2026)' },
+    ],
     contentNeeded: [
       'In-app screenshots with sanitised data: dashboard, pipeline, follow-ups, quotation and invoice. Current images are marketing-site previews.',
       'Project timeline, if it should be published.',
@@ -443,6 +453,10 @@ export const WORK_CASE_STUDIES: WorkCaseStudy[] = [
       'A product portfolio filtered by therapeutic category',
       'A dedicated quality and compliance page',
       'An enquiry route in the header of every page',
+    ],
+    outcomes: [
+      { value: '95/100', label: 'Accessibility score, home page (Lighthouse, mobile, December 2026)' },
+      { value: '100/100', label: 'Best practices score, home page (Lighthouse, mobile, December 2026)' },
     ],
     contentNeeded: [
       'The client’s own account of the brief.',

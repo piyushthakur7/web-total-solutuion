@@ -148,7 +148,7 @@ export default function AboutView() {
       <section className="studio-container pb-16 sm:pb-24">
         <SectionHeading
           heading="Where we are"
-          intro={`Two offices in India. Most projects run remotely, and clients abroad are quoted and invoiced in USD. Hours: ${WORKING_HOURS}.`}
+          intro={`Two offices in India. Most projects run remotely. Hours: ${WORKING_HOURS}.`}
         />
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {OFFICES.map((office) => (

@@ -253,9 +253,10 @@
 .impact-title {
   font-family: var(--font-bricolage), var(--font-hanken), sans-serif;
   font-weight: 800;
-  font-size: min(10.4vw, 15.5svh, 168px);
+  font-size: min(6vw, 10svh, 90px);
+  text-wrap: balance;
   font-variation-settings: "wdth" 100;
-  line-height: 0.86;
+  line-height: 0.94;
   letter-spacing: -0.05em;
   text-transform: uppercase;
 }
@@ -600,7 +601,7 @@
     padding-top: 72px;
   }
   .impact-title {
-    font-size: min(13vw, 13svh, 120px);
+    font-size: min(7.6vw, 9svh, 76px);
   }
 }
 /* Tall screens: fill the space and crop the outer monitors, keeping the designer large. */
@@ -614,7 +615,7 @@
     padding-top: clamp(10px, 3svh, 28px);
   }
   .impact-title {
-    font-size: min(14.5vw, 11svh, 80px);
+    font-size: min(9.4vw, 7svh, 52px);
   }
   .impact-description {
     max-width: 330px;
@@ -678,7 +679,7 @@
     padding-top: 0;
   }
   .impact-title {
-    font-size: min(7vw, 14svh, 66px);
+    font-size: min(4.4vw, 10svh, 44px);
   }
   .impact-description {
     font-size: 12px;

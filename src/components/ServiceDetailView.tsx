@@ -1,23 +1,19 @@
 import React from "react";
-import { getPricingMarket } from "../pricing.server";
-import { formatPackagePrice, pricingCurrency, localizeWebsiteContent } from "../pricing";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ServiceData } from "../services";
-import { CTA, getPackage } from "../siteContent";
+import { CTA, getPackage, WEBSITE_STARTING_PRICE } from "../siteContent";
 import { contactHref } from "../lead";
 import { PageIntro, SectionHeading, TextLink } from "./StudioPrimitives";
 import EvidenceBlock from "./EvidenceBlock";
 import FAQSection from "./FAQSection";
 import LeadForm from "./LeadForm";
 
-export default async function ServiceDetailView({
-  service: originalService,
+export default function ServiceDetailView({
+  service,
 }: {
   service: ServiceData;
 }) {
-  const market = await getPricingMarket();
-  const service = localizeWebsiteContent(originalService, market);
   const pkg = getPackage(service.package);
   const enquiry = contactHref({
     package: service.package,
@@ -117,9 +113,8 @@ export default async function ServiceDetailView({
                   <p className="mt-3 text-[15px] text-white/75">
                     From{" "}
                     <span className="font-display text-3xl text-white">
-                      {formatPackagePrice(pkg, market)}
+                      {WEBSITE_STARTING_PRICE}
                     </span>{" "}
-                    {pricingCurrency(market)}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-white/70">
                     {pkg.scope}

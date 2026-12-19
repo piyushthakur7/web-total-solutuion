@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     url: "https://www.webtotalsolution.com/blog",
     siteName: "Web Total Solution",
     title: "Blog & Insights | Web Total Solution",

@@ -2,13 +2,18 @@ import React from "react";
 import { Check } from "lucide-react";
 import { CLIENT_COMMITMENTS, GOOGLE_REVIEWS_URL } from "../siteContent";
 import { SectionHeading, TextLink } from "./StudioPrimitives";
+import { WORK_CASE_STUDIES } from "../work";
+
+/** Real client quotes, added to their case study in src/work.ts. */
+const testimonials = WORK_CASE_STUDIES.flatMap((study) =>
+  study.testimonial ? [{ ...study.testimonial, slug: study.slug }] : [],
+);
 
 /**
  * Written commitments and the public review listing.
  *
- * No testimonial, rating or review count is rendered here: a named quote is
- * added only when a client has supplied one, and a rating only when it can be
- * read from the listing itself.
+ * A named quote appears only when a client has supplied one. No rating or
+ * review count is printed: it would go stale.
  */
 export default function ProofSection({
   heading = "What you get in writing",
@@ -45,6 +50,23 @@ export default function ProofSection({
           ))}
         </ul>
       </div>
+      {testimonials.length > 0 && (
+        <div className="studio-container mt-14 grid gap-10 md:grid-cols-2">
+          {testimonials.map((item) => (
+            <figure key={item.slug} className="border-t border-ink/15 pt-6">
+              <blockquote className="font-display text-2xl leading-snug">
+                “{item.quote}”
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-graphite">
+                <span className="font-semibold text-ink">{item.name}</span>, {item.role}
+                <span className="block">
+                  <TextLink href={`/work/${item.slug}`}>See the project</TextLink>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

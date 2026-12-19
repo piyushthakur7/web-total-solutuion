@@ -1,12 +1,11 @@
 import React from "react";
-import { getPricingMarket } from "../pricing.server";
-import { formatPackagePrice, pricingCurrency } from "../pricing";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import {
   CTA,
   SUPPORT_TERM,
   WEBSITE_PACKAGES,
+  WEBSITE_STARTING_PRICE,
   revisionLabel,
 } from "../siteContent";
 import { contactHref } from "../lead";
@@ -16,7 +15,7 @@ import { contactHref } from "../lead";
  * `detailed` (the pricing page) lists every inclusion; the summary version
  * shows the audience, scope and starting price.
  */
-export default async function PackageCards({
+export default function PackageCards({
   detailed = false,
   only,
 }: {
@@ -24,7 +23,6 @@ export default async function PackageCards({
   /** Show a single package by slug, e.g. on a service page. */
   only?: string;
 }) {
-  const market = await getPricingMarket();
   const packages = only
     ? WEBSITE_PACKAGES.filter((pkg) => pkg.slug === only)
     : WEBSITE_PACKAGES;
@@ -50,9 +48,8 @@ export default async function PackageCards({
             <p className="mt-6">
               <span className={`text-sm ${muted}`}>From </span>
               <span className="font-display text-[2.6rem] leading-none tracking-[-0.04em]">
-                {formatPackagePrice(pkg, market)}
+                {WEBSITE_STARTING_PRICE}
               </span>
-              <span className={`text-sm ${muted}`}> {pricingCurrency(market)}</span>
             </p>
             <p className={`mt-4 border-t pt-4 text-sm leading-relaxed ${rule}`}>
               {pkg.scope}

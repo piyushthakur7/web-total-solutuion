@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: url },
   openGraph: {
     type: 'website',
-    locale: 'en_IN',
+    locale: 'en_US',
     url,
     siteName: 'Web Total Solution',
     title: `${title} | Web Total Solution`,

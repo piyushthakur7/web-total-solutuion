@@ -1,6 +1,9 @@
 import React from "react";
 import LeadForm from "./LeadForm";
+import BookingSection from "./BookingSection";
+import { BOOKING_URL } from "../callHours";
 import {
+  CTA,
   EMAIL,
   NEXT_STEPS,
   OFFICES,
@@ -17,13 +20,21 @@ export default function ContactView() {
       <PageIntro
         compact
         label="Contact"
-        title="Request a discovery call"
-        description="Tell us about the project in a few lines. We reply within one working day, agree the scope with you and send a written quote."
+        title={CTA.primary}
+        description={
+          BOOKING_URL
+            ? "Pick a time that suits you, or send the project in writing. We reply within one working day and send a written quote after a scope review."
+            : "Tell us about the project in a few lines. We reply within one working day, agree the scope with you and send a written quote."
+        }
       />
       <div className="studio-container pt-10 sm:pt-14">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+        <BookingSection />
+
+        <div className="mt-16 grid items-start gap-10 sm:mt-24 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
-            <h2 className="sr-only">Project enquiry form</h2>
+            <h2 className="mb-5 font-display text-2xl">
+              {BOOKING_URL ? "Or send it in writing" : "Send us the project"}
+            </h2>
             <LeadForm source="Contact page" />
           </div>
           <div className="lg:col-span-5">
@@ -86,7 +97,7 @@ export default function ContactView() {
                 </div>
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-white/65">
-                {WORKING_HOURS}
+                Office hours: {WORKING_HOURS}
               </p>
             </div>
           </div>

@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { CTA, PACKAGE_TERMS, STUDIO_STATS } from "../siteContent";
+import Image from "next/image";
+import { CTA, FOUNDER, PACKAGE_TERMS, STUDIO_STATS } from "../siteContent";
 import { PORTFOLIO_ITEMS } from "../data";
 import { WORK_CASE_STUDIES } from "../work";
 import { SectionHeading, SectionLabel, TextLink } from "./StudioPrimitives";
@@ -160,6 +161,36 @@ export default function HomeView() {
         </div>
       </section>
 
+      <section className="studio-container studio-section grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <SectionHeading heading="You work with the founder" />
+          {FOUNDER.photo && (
+            <Image
+              src={FOUNDER.photo}
+              alt={FOUNDER.name}
+              width={240}
+              height={240}
+              className="mt-7 size-60 rounded-[20px] object-cover"
+            />
+          )}
+        </div>
+        <div className="lg:col-span-7">
+          <p className="max-w-[58ch] text-xl leading-snug sm:text-2xl">
+            {FOUNDER.name} started Web Total Solution to build websites that do a
+            specific job: explain what a business offers and make it easy to take
+            the next step.
+          </p>
+          <p className="mt-5 max-w-[62ch] text-[17px] leading-relaxed text-graphite">
+            Piyush leads every project, from the discovery call through the design
+            decisions to writing or reviewing the code, so your questions go to
+            the person doing the work.
+          </p>
+          <div className="mt-5">
+            <TextLink href="/about">About the studio</TextLink>
+          </div>
+        </div>
+      </section>
+
       <section className="studio-section bg-deep text-paper">
         <div className="studio-container grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -222,7 +253,7 @@ export default function HomeView() {
         <div className="studio-container">
           <SectionHeading
             heading="Three packages, priced from"
-            intro="Each has a regional starting price. The written quote follows a scope review and depends on page templates, content, CMS and integrations."
+            intro="We confirm the final price in writing after reviewing your scope."
           />
           <div className="mt-10">
             <PackageCards />

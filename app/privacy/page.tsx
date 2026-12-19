@@ -1,6 +1,8 @@
 import React from 'react';
 import { Metadata } from 'next';
 import LegalPage from '../../src/components/LegalPage';
+import { BOOKING_URL } from '../../src/callHours';
+import { EMAIL, LEGAL_ENTITY, OFFICES } from '../../src/siteContent';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -15,12 +17,17 @@ export default function PrivacyPolicy() {
     <LegalPage
       title="Privacy Policy"
       summary="What information this website collects, why, and who it is shared with."
-      lastUpdated="26 October 2026"
+      lastUpdated="19 December 2026"
     >
       <h2>1. Introduction</h2>
       <p>
         Web Total Solution respects your privacy. This policy explains what information we collect when you visit this
         website or send us an enquiry, and how we use it.
+      </p>
+
+      <p>
+        {LEGAL_ENTITY ?? 'Web Total Solution'}, {OFFICES[0].lines.join(', ')}, India, is the controller of this
+        information. Contact us about it at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
       <h2>2. Information we collect</h2>
@@ -44,6 +51,19 @@ export default function PrivacyPolicy() {
         <li>To keep the website running and secure, and to understand how it is used.</li>
       </ul>
       <p>We do not sell your information.</p>
+
+      <h2>Visitors from the UK and European Economic Area</h2>
+      <p>Under the UK GDPR and the EU GDPR, we rely on these legal bases:</p>
+      <ul>
+        <li>Steps you ask us to take before a contract, and the contract itself, for enquiries and client projects.</li>
+        <li>Our legitimate interest in running and securing this website, for technical information.</li>
+        <li>Your consent, for measurement cookies. You can withdraw it at any time.</li>
+      </ul>
+      <p>
+        We are based in India, and our service providers may process information outside the UK and European Economic
+        Area. We keep enquiry details only as long as needed to answer them, to carry out any project that follows and
+        to meet legal record-keeping duties.
+      </p>
 
       <h2>Campaign measurement and your choices</h2>
       <p>
@@ -70,6 +90,13 @@ export default function PrivacyPolicy() {
           <strong>Embedded maps:</strong> the contact page can show a Google map of our offices. The map loads only
           when you choose to open it, and Google then receives the request under its own privacy policy.
         </li>
+        {BOOKING_URL && (
+          <li>
+            <strong>Booking calendar:</strong> the contact page embeds a calendar from{' '}
+            {new URL(BOOKING_URL).hostname.endsWith('calendly.com') ? 'Calendly' : 'Cal.com'}. It receives your request
+            when the calendar loads, and the details you enter to book a time, under its own privacy policy.
+          </li>
+        )}
         <li>
           <strong>Legal requirements:</strong> where disclosure is required by law or needed to protect our rights or
           the safety of others.
@@ -84,8 +111,9 @@ export default function PrivacyPolicy() {
 
       <h2>6. Your choices</h2>
       <p>
-        You can ask us what information we hold about you, or ask us to correct or delete it, by writing to the email
-        address below.
+        You can ask us for a copy of the information we hold about you, or ask us to correct, delete or restrict it,
+        object to how we use it or ask for it in a portable form, by writing to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+        You can also complain to your data protection authority.
       </p>
     </LegalPage>
   );

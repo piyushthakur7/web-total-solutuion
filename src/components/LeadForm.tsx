@@ -1,14 +1,14 @@
 "use client";
 
+import { BUDGET_RANGES } from "../pricing";
 import React, { useEffect, useId, useRef, useState } from "react";
-import { usePricingMarket } from "./PricingMarket";
-import { budgetRanges, formatPackagePrice, pricingCurrency } from "../pricing";
 import {
   EMAIL,
   LEAD_CAPTURE_KEY,
   LEAD_CAPTURE_URL,
   RESPONSE_EXPECTATION,
   WEBSITE_PACKAGES,
+  WEBSITE_STARTING_PRICE,
   WHATSAPP_URL,
   getPackage,
 } from "../siteContent";
@@ -43,6 +43,8 @@ interface LeadFormProps {
   /** `compact` drops the surrounding card for embedding in a section. */
   variant?: "card" | "compact";
   submitLabel?: string;
+  /** Hides the budget and package fields, whose options are priced in rupees. */
+  showPrices?: boolean;
 }
 
 type Status = "idle" | "sending" | "sent" | "failed";
@@ -55,9 +57,9 @@ export default function LeadForm({
   source,
   variant = "card",
   submitLabel = "Send enquiry",
+  showPrices = true,
 }: LeadFormProps) {
   const id = useId();
-  const market = usePricingMarket();
   const [fields, setFields] = useState<LeadFields>({
     ...EMPTY_LEAD,
     projectType: defaultProjectType,
@@ -143,7 +145,6 @@ export default function LeadForm({
             key: LEAD_CAPTURE_KEY,
             source,
             pageUrl: window.location.href,
-            market,
           }),
         ),
       });
@@ -329,6 +330,7 @@ export default function LeadForm({
               ))}
             </select>
           </div>
+          {showPrices && (
           <div className="space-y-2">
             <label htmlFor={`${id}-budget`} className={labelClass}>
               Budget range{optional}
@@ -341,15 +343,17 @@ export default function LeadForm({
               className={fieldClass}
             >
               <option value="">Select a range</option>
-              {budgetRanges(market).map((range) => (
+              {BUDGET_RANGES.map((range) => (
                 <option key={range} value={range}>
                   {range}
                 </option>
               ))}
             </select>
           </div>
+          )}
         </div>
 
+        {showPrices && (
         <div className="space-y-2">
           <label htmlFor={`${id}-package`} className={labelClass}>
             Package you are considering{optional}
@@ -365,7 +369,7 @@ export default function LeadForm({
             <option value="">No package in mind</option>
             {WEBSITE_PACKAGES.map((pkg) => (
               <option key={pkg.slug} value={pkg.slug}>
-                {pkg.name} (from {formatPackagePrice(pkg, market)} {pricingCurrency(market)})
+                {pkg.name} (from {WEBSITE_STARTING_PRICE})
               </option>
             ))}
           </select>
@@ -375,6 +379,7 @@ export default function LeadForm({
             </p>
           )}
         </div>
+        )}
 
         <div className="space-y-2">
           <label htmlFor={`${id}-details`} className={labelClass}>
@@ -417,7 +422,7 @@ export default function LeadForm({
             </p>
             <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
               <a
-                href={mailtoFallback(EMAIL, fields, source, market)}
+                href={mailtoFallback(EMAIL, fields, source)}
                 className="underline underline-offset-4"
               >
                 Send by email

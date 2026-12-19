@@ -1,5 +1,3 @@
-import { getPricingMarket } from '../../../src/pricing.server';
-import { localizeWebsiteContent } from '../../../src/pricing';
 import { SERVICES_DATA } from '../../../src/services';
 import ServiceDetailView from '../../../src/components/ServiceDetailView';
 import JsonLd, { breadcrumbSchema, faqSchema, serviceSchema } from '../../../src/components/JsonLd';
@@ -15,7 +13,7 @@ import { Metadata } from 'next';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const resolvedParams = await params;
-  const service = localizeWebsiteContent(SERVICES_DATA[resolvedParams.slug], await getPricingMarket());
+  const service = SERVICES_DATA[resolvedParams.slug];
   
   if (!service) {
     return { title: 'Service Not Found' };
@@ -33,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url,
       siteName: 'Web Total Solution',
-      locale: 'en_IN',
+      locale: 'en_US',
       type: 'website',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: service.title }],
     },
@@ -48,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
-  const service = localizeWebsiteContent(SERVICES_DATA[resolvedParams.slug], await getPricingMarket());
+  const service = SERVICES_DATA[resolvedParams.slug];
 
   if (!service) {
     notFound();

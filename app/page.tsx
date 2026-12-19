@@ -3,9 +3,9 @@ import HomeView from '../src/components/HomeView';
 import JsonLd, { faqSchema } from '../src/components/JsonLd';
 import { HOME_FAQS } from '../src/siteContent';
 
-const title = 'Professional Business Website Development | Web Total Solution';
+const title = 'Next.js Websites for Funded Startups and SaaS | Web Total Solution';
 const description =
-  'Strategy, design and development for startup websites, landing pages and product interfaces. A founder-led studio in India working with clients worldwide.';
+  'Next.js websites for funded startups and SaaS companies: strategy, design and development from a founder-led studio in India working with clients worldwide.';
 
 // Portfolio content is served from InsForge; re-check every 5 minutes.
 export const revalidate = 300;
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_IN',
+    locale: 'en_US',
     url: 'https://www.webtotalsolution.com',
     siteName: 'Web Total Solution',
     title,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Web Total Solution — professional business website development',
+        alt: 'Web Total Solution: Next.js websites for startups and SaaS',
       },
     ],
   },

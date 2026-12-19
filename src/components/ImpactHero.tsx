@@ -12,7 +12,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { codeLines } from "./StudioPrimitives";
-import { SUPPORT_PERIOD } from "../siteContent";
+import { CTA, SUPPORT_PERIOD } from "../siteContent";
 
 const services = [
   {
@@ -84,13 +84,12 @@ export default function ImpactHero() {
       <div className="impact-content studio-container">
         <div className="impact-copy hero-enter">
           <h1 id="impact-heading" className="impact-title">
-            Built to
-            <br />
-            stand out<span className="impact-period">.</span>
+            Next.js websites for <br className="hidden lg:block" />
+            funded startups &amp; SaaS<span className="impact-period">.</span>
           </h1>
           <p className="impact-description">
-            Strategy, design and development for startup websites
-            <br /> that explain your product clearly and make the next step easy.
+            Strategy, design and development for websites that explain your
+            <br /> product clearly and make the next step easy.
           </p>
           <div className="impact-actions">
             <Link href="#selected-work" className="impact-primary">
@@ -100,7 +99,7 @@ export default function ImpactHero() {
               </span>
             </Link>
             <Link href="/contact" className="impact-secondary">
-              Request a discovery call
+              {CTA.primary}
               <ArrowUpRight className="size-3.5" />
             </Link>
           </div>

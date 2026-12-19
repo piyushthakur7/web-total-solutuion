@@ -6,8 +6,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "../src/components/SiteChrome";
-import { getPricingMarket } from "../src/pricing.server";
-import { PricingMarketProvider } from "../src/components/PricingMarket";
+import { WEBSITE_STARTING_PRICE } from "../src/siteContent";
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -32,9 +31,9 @@ const jetbrains = JetBrains_Mono({
 const SITE_URL = "https://www.webtotalsolution.com";
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_TITLE =
-  "Professional Business Website Development | Web Total Solution";
+  "Next.js Websites for Funded Startups and SaaS | Web Total Solution";
 const SITE_DESCRIPTION =
-  "Strategy, design and development for startup websites, landing pages and product interfaces. A founder-led studio in India working with clients worldwide.";
+  "Next.js websites for funded startups and SaaS companies: strategy, design and development from a founder-led studio in India working with clients worldwide.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -44,18 +43,6 @@ export const metadata: Metadata = {
     template: "%s | Web Total Solution",
   },
   description: SITE_DESCRIPTION,
-  keywords: [
-    "business website development",
-    "professional website design",
-    "website development company",
-    "website development company in India",
-    "website redesign services",
-    "ecommerce website development",
-    "lead generation website",
-    "web development agency Kolkata",
-    "web development agency Delhi",
-    "Web Total Solution",
-  ],
   authors: [{ name: "Web Total Solution" }],
   creator: "Web Total Solution",
   publisher: "Web Total Solution",
@@ -69,7 +56,7 @@ export const metadata: Metadata = {
   // all advertise the homepage URL when shared.
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     siteName: "Web Total Solution",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -78,7 +65,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Web Total Solution — professional business website development",
+        alt: "Web Total Solution: Next.js websites for startups and SaaS",
       },
     ],
   },
@@ -112,15 +99,14 @@ export const viewport: Viewport = {
   themeColor: "#f5f8fb",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const market = await getPricingMarket();
   return (
     <html
-      lang="en-IN"
+      lang="en"
       className={`${hanken.variable} ${bricolage.variable} ${jetbrains.variable}`}
     >
       <head>
@@ -142,7 +128,7 @@ export default async function RootLayout({
               image: `${SITE_URL}/og-image.png`,
               telephone: "+91-6291519364",
               email: "info@webtotalsolution.com",
-              priceRange: "$$",
+              priceRange: `From ${WEBSITE_STARTING_PRICE}`,
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "Pachpota, Garia",
@@ -185,9 +171,10 @@ export default async function RootLayout({
               ],
               description: SITE_DESCRIPTION,
               areaServed: [
+                { "@type": "Country", name: "United States" },
+                { "@type": "Country", name: "United Kingdom" },
+                { "@type": "Country", name: "United Arab Emirates" },
                 { "@type": "Country", name: "India" },
-                { "@type": "City", name: "Kolkata" },
-                { "@type": "City", name: "Delhi" },
               ],
               openingHoursSpecification: [
                 {
@@ -212,80 +199,8 @@ export default async function RootLayout({
                     "@type": "Offer",
                     itemOffered: {
                       "@type": "Service",
-                      name: "Website Development in India",
-                      url: "https://www.webtotalsolution.com/website-development-company-india",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Website Development in Kolkata",
-                      url: "https://www.webtotalsolution.com/website-development-company-kolkata",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Website Development in Delhi",
-                      url: "https://www.webtotalsolution.com/website-development-company-delhi",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Website Development in Mumbai",
-                      url: "https://www.webtotalsolution.com/website-development-company-mumbai",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Website Development in Pune",
-                      url: "https://www.webtotalsolution.com/website-development-company-pune",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Website Development in Hyderabad",
-                      url: "https://www.webtotalsolution.com/website-development-company-hyderabad",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Website Development in Bengaluru",
-                      url: "https://www.webtotalsolution.com/website-development-company-bengaluru",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Website Development in Noida",
-                      url: "https://www.webtotalsolution.com/website-development-company-noida",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Next.js Development",
-                      url: "https://www.webtotalsolution.com/nextjs-development-company-india",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "React Development",
-                      url: "https://www.webtotalsolution.com/react-development-company-india",
+                      name: "Next.js Websites for Startups",
+                      url: `${SITE_URL}/international`,
                     },
                   },
                   {
@@ -293,23 +208,15 @@ export default async function RootLayout({
                     itemOffered: {
                       "@type": "Service",
                       name: "SaaS Website Design and Development",
-                      url: "https://www.webtotalsolution.com/saas-website-design",
+                      url: `${SITE_URL}/saas-website-design`,
                     },
                   },
                   {
                     "@type": "Offer",
                     itemOffered: {
                       "@type": "Service",
-                      name: "Education Website Development",
-                      url: "https://www.webtotalsolution.com/education-website-development",
-                    },
-                  },
-                  {
-                    "@type": "Offer",
-                    itemOffered: {
-                      "@type": "Service",
-                      name: "Business Website Development",
-                      url: "https://www.webtotalsolution.com/business-website-development",
+                      name: "Landing Pages",
+                      url: `${SITE_URL}/services/landing-pages`,
                     },
                   },
                   {
@@ -317,7 +224,7 @@ export default async function RootLayout({
                     itemOffered: {
                       "@type": "Service",
                       name: "Website Redesign",
-                      url: "https://www.webtotalsolution.com/website-redesign",
+                      url: `${SITE_URL}/website-redesign`,
                     },
                   },
                   {
@@ -325,7 +232,15 @@ export default async function RootLayout({
                     itemOffered: {
                       "@type": "Service",
                       name: "E-Commerce Development",
-                      url: "https://www.webtotalsolution.com/ecommerce-development",
+                      url: `${SITE_URL}/ecommerce-development`,
+                    },
+                  },
+                  {
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: "Website Development in India",
+                      url: `${SITE_URL}/website-development-company-india`,
                     },
                   },
                 ],
@@ -350,7 +265,7 @@ export default async function RootLayout({
               "@id": `${SITE_URL}/#website`,
               name: "Web Total Solution",
               url: `${SITE_URL}/`,
-              inLanguage: "en-IN",
+              inLanguage: "en",
               publisher: { "@id": ORG_ID },
             }),
           }}
@@ -363,7 +278,7 @@ export default async function RootLayout({
         >
           Skip to content
         </a>
-        <PricingMarketProvider market={market}><SiteChrome>{children}</SiteChrome></PricingMarketProvider>
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

@@ -6,13 +6,14 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Logo from "./Logo";
+import { CTA } from "../siteContent";
 
 const links = [
   { label: "Work", path: "/work" },
   { label: "Services", path: "/services" },
   { label: "Studio", path: "/about" },
   { label: "Pricing", path: "/pricing" },
-  { label: "Insights", path: "/blog" },
+  { label: "Blog", path: "/blog" },
 ];
 
 /**
@@ -144,7 +145,7 @@ export default function Header() {
                   onClick={() => setOpen(false)}
                   className="btn btn-ink mt-6 w-full"
                 >
-                  Request a discovery call
+                  {CTA.primary}
                   <ArrowUpRight className="size-4" />
                 </Link>
               </div>

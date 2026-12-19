@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import LegalPage from '../../src/components/LegalPage';
+import { CONTRACT_SENTENCE, EMAIL } from '../../src/siteContent';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -15,7 +16,7 @@ export default function TermsOfService() {
     <LegalPage
       title="Terms of Service"
       summary="The terms for using this website. Client projects are governed by their own written agreement."
-      lastUpdated="5 October 2026"
+      lastUpdated="19 December 2026"
     >
       <h2>1. Agreement to these terms</h2>
       <p>
@@ -65,6 +66,13 @@ export default function TermsOfService() {
         To the extent permitted by law, we and our directors, employees and agents are not liable to you or any third
         party for indirect, consequential, incidental, special or punitive damages, including lost profit, lost
         revenue or loss of data, arising from your use of this website.
+      </p>
+
+      <h2>8. Contracts and international payments</h2>
+      <p>{CONTRACT_SENTENCE}</p>
+      <p>
+        Questions about a contract or an invoice can be sent to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. If payment
+        details you receive differ from those in your written quote, do not pay until you have confirmed them with us.
       </p>
     </LegalPage>
   );

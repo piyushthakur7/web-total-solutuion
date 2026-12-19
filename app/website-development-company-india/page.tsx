@@ -1,5 +1,3 @@
-import { getPricingMarket } from '../../src/pricing.server';
-import { localizeWebsiteContent } from '../../src/pricing';
 import { Metadata } from 'next';
 import LandingPageView from '../../src/components/LandingPageView';
 import JsonLd, { breadcrumbSchema, faqSchema, serviceSchema } from '../../src/components/JsonLd';
@@ -11,8 +9,7 @@ const url = `https://www.webtotalsolution.com/${config.slug}`;
 // Portfolio content is served from InsForge; re-check every 5 minutes.
 export const revalidate = 300;
 
-export async function generateMetadata(): Promise<Metadata> {
-  return localizeWebsiteContent({
+export const metadata: Metadata = {
   title: { absolute: config.meta.title },
   description: config.meta.description,
   keywords: config.meta.keywords,
@@ -32,8 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: config.meta.description,
     images: ['/og-image.png'],
   },
-  }, await getPricingMarket());
-}
+};
 
 export default function WebsiteDevelopmentIndiaPage() {
   return (

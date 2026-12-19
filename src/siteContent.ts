@@ -2,11 +2,13 @@
  * Shared facts used across the site: contact details, offices, the founder,
  * the current website packages and the commitments made on every project.
  *
- * This file is the single source for package names, regional starting prices,
+ * This file is the single source for package names, the website package starting price,
  * inclusions, revision counts, the support term and enquiry labels. Pages
  * render from it rather than restating a price or a support period, so a
  * change here changes the whole site.
  */
+
+import { BOOKING_URL, CALL_HOURS_SENTENCE } from './callHours';
 
 export const SITE_URL = 'https://www.webtotalsolution.com';
 
@@ -80,15 +82,31 @@ export const GOOGLE_REVIEWS_URL = 'https://share.google/na7XhIzRCjwcQnh9J';
 /* -------------------------------------------------------------------------- */
 
 /**
- * No scheduler is integrated: every "call" action opens the enquiry form, so
- * the label asks for a call instead of promising a booked time.
+ * With a booking calendar configured the contact page books a time; without one
+ * it only takes an enquiry, so the label asks for a call instead.
  */
 export const CTA = {
-  primary: 'Request a discovery call',
+  primary: BOOKING_URL ? 'Book a discovery call' : 'Request a discovery call',
   quote: 'Request a project quote',
   discuss: 'Discuss this project',
   work: 'View selected work',
 };
+
+/**
+ * Who a client contracts with and how they can pay. Fill these in with the real
+ * details; until then the site says only that the written quote names them.
+ * e.g. 'Full Name, trading as Web Total Solution' and ['Bank transfer', 'Wise'].
+ */
+export const LEGAL_ENTITY: string | null = null;
+export const PAYMENT_METHODS: string[] = [];
+
+export const CONTRACT_SENTENCE = [
+  'Before you pay anything, the written quote names who you are contracting with, the currency, the payment method and the payment milestones.',
+  LEGAL_ENTITY && `The contracting party is ${LEGAL_ENTITY}.`,
+  PAYMENT_METHODS.length > 0 && `We accept payment by ${PAYMENT_METHODS.join(', ')}.`,
+]
+  .filter(Boolean)
+  .join(' ');
 
 export const RESPONSE_EXPECTATION = 'We reply within one working day.';
 
@@ -127,10 +145,6 @@ export interface WebsitePackage {
   /** Stable key used in enquiry links: /contact?package=<slug>. */
   slug: string;
   name: string;
-  /** Starting price in USD. A starting price, never a fixed fee for any scope. */
-  from: number;
-  /** Independent starting price for the Indian market, in INR. */
-  fromInr: number;
   audience: string;
   /** What the starting price is scoped around. */
   scope: string;
@@ -148,8 +162,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
   {
     slug: 'landing-page-sprint',
     name: 'Landing Page Sprint',
-    from: 1200,
-    fromInr: 9999,
     audience: 'For an early-stage startup launching or testing one offer.',
     scope: 'One landing page built around a single audience, offer and action.',
     includes: [
@@ -169,8 +181,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
   {
     slug: 'startup-growth-site',
     name: 'Startup Growth Site',
-    from: 2500,
-    fromInr: 49999,
     audience: 'For a startup that needs a complete marketing website.',
     scope: 'A multi-page marketing website. The page list is agreed in the written scope.',
     includes: [
@@ -189,8 +199,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
   {
     slug: 'custom-product-website',
     name: 'Custom Product Website',
-    from: 5000,
-    fromInr: 99999,
     audience: 'For a product company whose website has more to explain or connect.',
     scope: 'A scoped product or marketing website with custom structure, content types and integrations.',
     includes: [
@@ -213,6 +221,8 @@ export const [LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, CUSTOM_PRODUCT_PACKA
 export function getPackage(slug: string | null | undefined) {
   return WEBSITE_PACKAGES.find((pkg) => pkg.slug === slug);
 }
+
+export const WEBSITE_STARTING_PRICE = '₹6,999';
 
 export function formatUsd(amount: number) {
   return `$${amount.toLocaleString('en-US')}`;
@@ -317,7 +327,7 @@ export const SUPPORT_DETAIL = `Every website package includes ${SUPPORT_TERM} fo
 
 /** Notes that apply to every package, shown wherever prices are listed. */
 export const PACKAGE_TERMS = [
-  'Regional starting prices in INR for India and USD internationally. The written quote follows a scope review and can be higher.',
+  `All website packages start at ${WEBSITE_STARTING_PRICE}. We confirm the final price in writing after reviewing your scope.`,
   'Timeline agreed after scope review and confirmed in the written quote.',
   'Design is approved before development begins.',
   SUPPORT_DETAIL,
@@ -405,7 +415,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: 'How is the price decided?',
     answer:
-      `The three packages have starting prices in USD: ${WEBSITE_PACKAGES.map((pkg) => `${pkg.name} from ${formatUsd(pkg.from)}`).join(', ')}. The written quote follows a scope review and depends on the number of page templates, who writes the content, the CMS and the integrations involved.`,
+      `All three website packages start at ${WEBSITE_STARTING_PRICE}. The written quote follows a scope review and depends on the number of page templates, who writes the content, the CMS and the integrations involved.`,
     link: { label: 'See what each package includes', href: '/pricing' },
   },
   {
@@ -426,7 +436,12 @@ export const HOME_FAQS: Faq[] = [
   {
     question: 'How do you work with clients outside India?',
     answer:
-      'Indian projects are quoted and invoiced in INR; international projects in USD. Day-to-day communication runs over email, with WhatsApp or Slack if you prefer, and calls are arranged in the overlap between your working day and Indian Standard Time. Design reviews and approvals happen on shared preview links, so nothing depends on being in the same room.',
+      `Day-to-day communication runs over email, with WhatsApp or Slack if you prefer, and you get a reply within one working day. ${CALL_HOURS_SENTENCE} Design reviews and approvals happen on shared preview links, so nothing depends on being in the same room.`,
+  },
+  {
+    question: 'Who will I be contracting with and paying?',
+    answer: CONTRACT_SENTENCE,
+    link: { label: 'Read the terms', href: '/terms' },
   },
   {
     question: 'What support is included after launch?',

@@ -90,7 +90,7 @@ export default function CaseStudyView({ study }: { study: WorkCaseStudy }) {
 
       <section className="studio-container grid gap-8 py-14 sm:py-20 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-4">
-          <SectionHeading heading="Starting point" />
+          <SectionHeading heading="The problem" />
           {!study.ownProduct && (
             <p className="mt-4 text-sm leading-relaxed text-graphite">
               Written by us from the finished website. It describes the
@@ -131,7 +131,7 @@ export default function CaseStudyView({ study }: { study: WorkCaseStudy }) {
       <section className="bg-white py-14 sm:py-20">
         <div className="studio-container">
           <SectionHeading
-            heading="Design decisions"
+            heading="What we did"
             intro="What was chosen, where you can see it, and why it suits this project."
           />
           <ol className="mt-10 space-y-14 sm:space-y-20">
@@ -246,16 +246,32 @@ export default function CaseStudyView({ study }: { study: WorkCaseStudy }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm leading-relaxed text-white/60">
-              These are deliverables. We do not publish traffic, enquiry or
-              revenue figures{" "}
-              {study.ownProduct
-                ? "for the product."
-                : "for client projects unless the client has shared and approved them."}
-            </p>
+            {!study.outcomes && (
+              <p className="mt-5 text-sm leading-relaxed text-white/60">
+                These are deliverables. We do not publish traffic, enquiry or
+                revenue figures{" "}
+                {study.ownProduct
+                  ? "for the product."
+                  : "for client projects unless the client has shared and approved them."}
+              </p>
+            )}
           </div>
         </div>
       </section>
+
+      {study.outcomes && (
+        <section className="studio-container pt-14 sm:pt-20">
+          <SectionHeading heading="Outcome" />
+          <dl className="mt-8 grid gap-x-10 sm:grid-cols-3">
+            {study.outcomes.map((outcome) => (
+              <div key={outcome.label} className="flex flex-col-reverse justify-end border-t border-ink/15 py-5">
+                <dt className="mt-2 text-sm leading-relaxed text-graphite">{outcome.label}</dt>
+                <dd className="font-display text-3xl">{outcome.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {study.testimonial && (
         <section className="studio-container py-14 sm:py-20">

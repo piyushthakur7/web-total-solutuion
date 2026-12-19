@@ -32,7 +32,7 @@ export async function generateMetadata({
     alternates: { canonical: url },
     openGraph: {
       type: 'article',
-      locale: 'en_IN',
+      locale: 'en_US',
       url,
       siteName: 'Web Total Solution',
       title: ogTitle,

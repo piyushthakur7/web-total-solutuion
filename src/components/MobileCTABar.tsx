@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { WHATSAPP_URL } from "../siteContent";
+import { CTA, WHATSAPP_URL } from "../siteContent";
 
 export default function MobileCTABar() {
   const pathname = usePathname();
@@ -44,7 +44,7 @@ export default function MobileCTABar() {
           <WhatsAppIcon className="size-5" />
         </a>
         <Link href="/contact" className="btn btn-ink min-h-11 flex-1">
-          Request a discovery call
+          {CTA.primary}
           <ArrowUpRight className="size-4" />
         </Link>
       </div>

@@ -1,7 +1,4 @@
 import { HERO_IMAGES } from "../stockImages";
-import PricingMarketSwitch from "./PricingMarket";
-import { getPricingMarket } from "../pricing.server";
-import { localizeWebsiteContent, pricingCurrency } from "../pricing";
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -11,8 +8,7 @@ import {
   Faq,
   OWNERSHIP_TERM,
   SUPPORT_TERM,
-  WEBSITE_PACKAGES,
-  formatUsd,
+  WEBSITE_STARTING_PRICE,
 } from "../siteContent";
 import { contactHref } from "../lead";
 import { PageIntro, SectionHeading } from "./StudioPrimitives";
@@ -21,13 +17,11 @@ import FinalCTA from "./FinalCTA";
 import PackageCards from "./PackageCards";
 import CarePlans from "./CarePlans";
 
-const [sprint, growth, custom] = WEBSITE_PACKAGES;
-
 /** Also emitted as FAQPage schema by the route. */
 export const PRICING_FAQS: Faq[] = [
   {
     question: "What does a starting price cover?",
-    answer: `It covers the package as listed, at its smallest sensible scope. The Landing Page Sprint starts at ${formatUsd(sprint.from)}, the Startup Growth Site at ${formatUsd(growth.from)} and the Custom Product Website at ${formatUsd(custom.from)}, all in USD. After a scope review you receive a written quote, which can be higher than the starting price and says why.`,
+    answer: `All three packages start at ${WEBSITE_STARTING_PRICE} for their basic scope. We review your requirements and confirm the final price in writing.`,
   },
   {
     question: "How long does a project take?",
@@ -37,10 +31,10 @@ export const PRICING_FAQS: Faq[] = [
   {
     question: "How do payments work?",
     answer:
-      "Payment milestones are set out in the written quote, alongside the scope and timeline. International projects are quoted and invoiced in USD.",
+      "Your written quote includes the payment schedule, currency, project scope and timeline.",
   },
   {
-    question: `Is a web application or dashboard included in the ${formatUsd(custom.from)} package?`,
+    question: "Is a web application or dashboard included in the Custom Product Website package?",
     answer:
       "No. The Custom Product Website is a scoped product or marketing website. A production SaaS application, an internal dashboard or a mobile app is a different kind of project and is scoped and quoted separately.",
     link: { label: "How we scope product work", href: "/services/saas-development" },
@@ -78,26 +72,20 @@ const separateCosts = [
   "Web applications, dashboards and mobile apps",
 ];
 
-export default async function PricingView() {
-  const market = await getPricingMarket();
-  const currency = pricingCurrency(market);
+export default function PricingView() {
   return (
     <div className="bg-paper pb-16 text-ink sm:pb-24">
       <PageIntro
         compact
         label="Pricing"
         image={HERO_IMAGES.planning}
-        title={`Three website packages, with starting prices in ${currency}`}
+        title={`Website packages from ${WEBSITE_STARTING_PRICE}`}
         description="Each package combines strategy, design and development. The price you pay is set in a written quote after we have reviewed the scope together."
       />
       <section className="studio-container pt-10 sm:pt-14">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <PricingMarketSwitch />
-          <p className="text-sm text-graphite">Starting prices · final quote after scope review</p>
-        </div>
         <PackageCards detailed />
         <p className="mt-5 text-sm leading-relaxed text-graphite">
-          Starting prices in {currency}. Timeline agreed after scope review. Design is
+          We agree the timeline after reviewing your scope. Design is
           approved before development begins.
         </p>
       </section>
@@ -173,7 +161,7 @@ export default async function PricingView() {
       </section>
 
       <FAQSection
-        faqs={localizeWebsiteContent(PRICING_FAQS, market)}
+        faqs={PRICING_FAQS}
         heading="Pricing questions"
         intro="Starting prices, timing, payments and what is not included."
         background="paper"

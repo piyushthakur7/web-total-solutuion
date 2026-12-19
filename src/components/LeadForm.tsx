@@ -2,15 +2,22 @@
 
 import { BUDGET_RANGES } from "../pricing";
 import React, { useEffect, useId, useRef, useState } from "react";
+<<<<<<< HEAD
+=======
+import { usePricingMarket } from "./PricingMarket";
+import { budgetRanges, formatPackagePrice, pricingCurrency, websitePackageForMarket, websitePackagesForMarket } from "../pricing";
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
 import {
   EMAIL,
   LEAD_CAPTURE_KEY,
   LEAD_CAPTURE_URL,
   RESPONSE_EXPECTATION,
+<<<<<<< HEAD
   WEBSITE_PACKAGES,
   WEBSITE_STARTING_PRICE,
+=======
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   WHATSAPP_URL,
-  getPackage,
 } from "../siteContent";
 import {
   EMPTY_LEAD,
@@ -80,11 +87,11 @@ export default function LeadForm({
 
   // Context passed by the linking page, e.g. /contact?package=startup-growth-site.
   useEffect(() => {
-    const prefill = parseLeadPrefill(window.location.search);
+    const prefill = parseLeadPrefill(window.location.search, market);
     if (Object.keys(prefill).length > 0) {
       setFields((current) => ({ ...current, ...prefill }));
     }
-  }, []);
+  }, [market]);
 
   useEffect(() => {
     if (status === "sent" || status === "failed") result.current?.focus();
@@ -177,7 +184,7 @@ export default function LeadForm({
       .filter(Boolean)
       .join(" ") || undefined;
 
-  const selectedPackage = getPackage(fields.packageSlug);
+  const selectedPackage = websitePackageForMarket(fields.packageSlug, market);
   const wrapperClass =
     variant === "card"
       ? "rounded-[24px] border border-ink/15 bg-white p-6 sm:p-9"
@@ -367,7 +374,7 @@ export default function LeadForm({
             className={fieldClass}
           >
             <option value="">No package in mind</option>
-            {WEBSITE_PACKAGES.map((pkg) => (
+            {websitePackagesForMarket(market).map((pkg) => (
               <option key={pkg.slug} value={pkg.slug}>
                 {pkg.name} (from {WEBSITE_STARTING_PRICE})
               </option>

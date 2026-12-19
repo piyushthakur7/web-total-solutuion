@@ -6,7 +6,12 @@
  * Kept free of React and browser APIs so it can be tested directly.
  */
 
+<<<<<<< HEAD
 import { WEBSITE_PACKAGES, WEBSITE_STARTING_PRICE, getPackage } from './siteContent';
+=======
+import { WEBSITE_PACKAGES } from './siteContent';
+import { budgetRanges, formatPackagePrice, pricingCurrency, websitePackageForMarket, type PricingMarket } from './pricing';
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
 
 export const PROJECT_TYPES = [
   'Startup Marketing Website',
@@ -67,8 +72,13 @@ export function validateLead(fields: LeadFields): LeadErrors {
 }
 
 /** The readable summary stored with the lead and sent in the notification. */
+<<<<<<< HEAD
 export function buildLeadMessage(fields: LeadFields, source?: string): string {
   const pkg = getPackage(fields.packageSlug);
+=======
+export function buildLeadMessage(fields: LeadFields, source?: string, market: PricingMarket = 'international'): string {
+  const pkg = websitePackageForMarket(fields.packageSlug, market);
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   return [
     `Name: ${fields.name.trim()}`,
     `Email: ${fields.email.trim()}`,
@@ -110,11 +120,11 @@ export function buildLeadPayload(
  * /contact?package=startup-growth-site or /contact?type=Landing%20Page.
  * Unknown values are ignored rather than trusted, and free text is capped.
  */
-export function parseLeadPrefill(search: string): Partial<LeadFields> {
+export function parseLeadPrefill(search: string, market: PricingMarket = 'international'): Partial<LeadFields> {
   const params = new URLSearchParams(search);
   const prefill: Partial<LeadFields> = {};
 
-  const pkg = getPackage(params.get('package'));
+  const pkg = websitePackageForMarket(params.get('package'), market);
   if (pkg) {
     prefill.packageSlug = pkg.slug;
     prefill.projectType = pkg.projectType;

@@ -1,20 +1,38 @@
 import React from "react";
+<<<<<<< HEAD
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ServiceData } from "../services";
 import { CTA, getPackage, WEBSITE_STARTING_PRICE } from "../siteContent";
+=======
+import { getPricingMarket } from "../pricing.server";
+import { formatPackagePrice, pricingCurrency, websitePackageForMarket } from "../pricing";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
+import { ServiceData } from "../services";
+import { CTA } from "../siteContent";
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
 import { contactHref } from "../lead";
 import { PageIntro, SectionHeading, TextLink } from "./StudioPrimitives";
 import EvidenceBlock from "./EvidenceBlock";
 import FAQSection from "./FAQSection";
 import LeadForm from "./LeadForm";
 
+<<<<<<< HEAD
 export default function ServiceDetailView({
+=======
+export default async function ServiceDetailView({
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   service,
 }: {
   service: ServiceData;
 }) {
+<<<<<<< HEAD
   const pkg = getPackage(service.package);
+=======
+  const market = await getPricingMarket();
+  const pkg = websitePackageForMarket(service.package, market);
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   const enquiry = contactHref({
     package: service.package,
     type: service.projectType,

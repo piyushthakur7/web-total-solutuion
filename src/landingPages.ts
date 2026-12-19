@@ -10,8 +10,12 @@
  * international visitors. Final quotes follow a scope review.
  */
 
+<<<<<<< HEAD
 import { Faq, SUPPORT_PERIOD, SUPPORT_DETAIL, WEBSITE_STARTING_PRICE, CONTRACT_SENTENCE, OWNERSHIP_TERM } from './siteContent';
 import { CALL_HOURS_SENTENCE } from './callHours';
+=======
+import { Faq, SUPPORT_DETAIL, LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, formatUsd } from './siteContent';
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
 import { ProjectType } from './lead';
 import { HERO_IMAGES } from './stockImages';
 import { Evidence } from './components/EvidenceBlock';
@@ -626,8 +630,13 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     h1: 'Business and startup website development',
     lead: 'A multi-page marketing website that explains what you offer, shows why you are credible and leads visitors to one next step.',
     facts: [
+<<<<<<< HEAD
       { label: 'Package', value: `Startup Growth Site, from ${WEBSITE_STARTING_PRICE}` },
       { label: 'Revisions', value: '3 rounds' },
+=======
+      { label: 'Package', value: `Startup Growth Site, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD` },
+      { label: 'Revisions', value: 'Listed in your package and written quote' },
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
       { label: 'Timeline', value: 'Agreed after scope review' },
       { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
     ],
@@ -1564,8 +1573,13 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     quote: {
       heading: 'SaaS website cost',
       paragraphs: [
+<<<<<<< HEAD
         `The Startup Growth Site fits most SaaS marketing sites. Choose the Custom Product Website for interactive product explanations, several content types or integrations. Both start at ${WEBSITE_STARTING_PRICE} with a written quote after scope review.`,
         `A pre-launch product that needs one page and a waitlist can start with the Landing Page Sprint, from ${WEBSITE_STARTING_PRICE}.`,
+=======
+        `A SaaS marketing website is usually the Startup Growth Site, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD. Interactive product explanations, several content types and custom integrations are scoped separately in the written quote.`,
+        'For a pre-launch product that needs one page and a waitlist, ask about the standalone landing page service. Website packages and regional starting prices are shown on the pricing page.',
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
       ],
     },
     faqHeading: 'SaaS websites: questions',
@@ -1579,7 +1593,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'We have not launched yet. What should the website be?',
         answer:
-          'Usually one page: who the product is for, the problem it solves and a waitlist or demo form. The Landing Page Sprint covers that, and the page can grow into a full site after launch.',
+          'Usually one page: who the product is for, the problem it solves and a waitlist or demo form. A standalone landing page can cover that and grow into a full site after launch.',
         link: { label: 'Landing pages', href: '/services/landing-pages' },
       },
       {

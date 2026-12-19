@@ -7,6 +7,7 @@ import {
   CTA,
   Faq,
   OWNERSHIP_TERM,
+  INDIA_DOMAIN_HOSTING_TERM,
   SUPPORT_TERM,
   WEBSITE_STARTING_PRICE,
 } from "../siteContent";
@@ -31,7 +32,11 @@ export const PRICING_FAQS: Faq[] = [
   {
     question: "How do payments work?",
     answer:
+<<<<<<< HEAD
       "Your written quote includes the payment schedule, currency, project scope and timeline.",
+=======
+      "Payment milestones are set out in the written quote, alongside the scope and timeline. Indian projects are quoted in INR and international projects are quoted in USD.",
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   },
   {
     question: "Is a web application or dashboard included in the Custom Product Website package?",
@@ -56,7 +61,7 @@ const scopeFactors = [
   },
   {
     title: "Integrations",
-    text: "Forms into a CRM, analytics, payments or a product API are scoped individually. Third-party subscription fees are paid to the provider.",
+    text: "Integrations beyond what your chosen package lists are scoped individually. Third-party subscription fees are paid to the provider.",
   },
   {
     title: "Custom features",
@@ -65,25 +70,45 @@ const scopeFactors = [
 ];
 
 const separateCosts = [
-  "Domain registration and hosting, billed by the provider to your account",
   "Paid plugins, fonts, stock media and third-party subscriptions",
   "Copywriting, where it is not in the agreed scope",
   "Ongoing maintenance after the included support period, on a Website Care Plan",
   "Web applications, dashboards and mobile apps",
 ];
 
+<<<<<<< HEAD
 export default function PricingView() {
+=======
+export default async function PricingView() {
+  const market = await getPricingMarket();
+  const currency = pricingCurrency(market);
+  const isIndia = market === "india";
+  const additionalCosts = [
+    isIndia
+      ? "Domain and hosting renewals after the included term, and any premium domain you choose"
+      : "Domain registration and hosting, billed by the provider to your account",
+    ...separateCosts,
+  ];
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   return (
     <div className="bg-paper pb-16 text-ink sm:pb-24">
       <PageIntro
         compact
         label="Pricing"
         image={HERO_IMAGES.planning}
+<<<<<<< HEAD
         title={`Website packages from ${WEBSITE_STARTING_PRICE}`}
         description="Each package combines strategy, design and development. The price you pay is set in a written quote after we have reviewed the scope together."
+=======
+        title={`Three website packages, with starting prices in ${currency}`}
+        description={isIndia
+          ? "A five-page business website starts at ₹6,999. Choose more pages or an editable blog as your needs grow. The written quote confirms the scope and total."
+          : "Each package combines strategy, design and development. The price you pay is set in a written quote after we have reviewed the scope together."}
+>>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
       />
       <section className="studio-container pt-10 sm:pt-14">
         <PackageCards detailed />
+        {isIndia && <p className="mt-5 text-sm leading-relaxed text-graphite">{INDIA_DOMAIN_HOSTING_TERM}</p>}
         <p className="mt-5 text-sm leading-relaxed text-graphite">
           We agree the timeline after reviewing your scope. Design is
           approved before development begins.
@@ -129,7 +154,7 @@ export default function PricingView() {
               intro="These are not hidden in a package price. Where they apply, they appear as their own lines in the quote."
             />
             <ul className="mt-6">
-              {separateCosts.map((item) => (
+              {additionalCosts.map((item) => (
                 <li
                   key={item}
                   className="border-t border-ink/15 py-3.5 text-[15px] leading-relaxed last:border-b"

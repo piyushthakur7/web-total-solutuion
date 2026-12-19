@@ -52,7 +52,6 @@ export default function PrivacyPolicy() {
       </ul>
       <p>We do not sell your information.</p>
 
-<<<<<<< HEAD
       <h2>Visitors from the UK and European Economic Area</h2>
       <p>Under the UK GDPR and the EU GDPR, we rely on these legal bases:</p>
       <ul>
@@ -66,10 +65,7 @@ export default function PrivacyPolicy() {
         to meet legal record-keeping duties.
       </p>
 
-      <h2>Campaign measurement and your choices</h2>
-=======
       <h2>Website measurement and your choices</h2>
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
       <p>
         This site uses Google Tag Manager to load measurement tags after you choose to allow measurement. Our website
         design campaign pages can also use Google Analytics and Google Ads to measure visits, successful enquiries and

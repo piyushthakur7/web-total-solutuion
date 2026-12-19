@@ -1,24 +1,24 @@
 /** Law-firm scope and delivery terms use the studio's shared package and care prices. */
-import { SUPPORT_PERIOD, SUPPORT_DETAIL, CARE_PLANS, formatUsd, WEBSITE_STARTING_PRICE } from './siteContent';
+import { STARTUP_GROWTH_PACKAGE, SUPPORT_DETAIL, CARE_PLANS, formatUsd } from './siteContent';
 import { CALL_HOURS_SENTENCE } from './callHours';
 
 export const LAW_FIRM_PAGE = {
   slug: 'law-firm-websites',
   serviceName: 'Law Firm Website Development',
   meta: {
-    title: `Next.js Websites for Law Firms | Live in 3 Weeks, From ${WEBSITE_STARTING_PRICE}`,
+    title: `Next.js Websites for Law Firms | Live in 3 Weeks, From ${formatUsd(STARTUP_GROWTH_PACKAGE.from)}`,
     description:
-      `Fast, search-ready Next.js websites for law firms in the US, UK and UAE. Live in 3 weeks, from ${WEBSITE_STARTING_PRICE} with a fixed written quote and full code ownership.`,
+      `Fast, search-ready Next.js websites for law firms in the US, UK and UAE. Live in 3 weeks, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} with a fixed written quote and full code ownership.`,
     ogTitle: 'Law Firm Websites Built in Next.js — Live in 3 Weeks',
     ogDescription:
-      `A fast, search-ready website for your firm, from ${WEBSITE_STARTING_PRICE}. Fixed written quote, calls in your working hours, and you own the code.`,
+      `A fast, search-ready website for your firm, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)}. Fixed written quote in USD, calls in your working hours, and you own the code.`,
   },
   eyebrow: 'For law firms in the US, UK & UAE',
   h1: 'Next.js websites for law firms — live in 3 weeks',
   subheadline:
-    'A fast, search-ready website that presents your firm clearly and turns visitors into enquiries. Fixed written quote before any work begins.',
+    'A fast, search-ready website that presents your firm clearly and turns visitors into enquiries. Fixed written quote in USD before any work begins.',
   offer: {
-    price: `From ${WEBSITE_STARTING_PRICE}`,
+    price: `From ${formatUsd(STARTUP_GROWTH_PACKAGE.from)}`,
     scope: '5–8 pages',
     timeline: 'Live in 3 weeks',
     /** What the three-week timeline depends on. */
@@ -68,8 +68,8 @@ export const LAW_FIRM_PAGE = {
       },
       {
         icon: 'dollar' as const,
-        title: 'Clear payment terms',
-        description: 'Your written quote sets out the currency and payment terms.',
+        title: 'Quoted and paid in USD',
+        description: 'Your quote and invoices are in US dollars.',
       },
       {
         icon: 'message' as const,
@@ -120,7 +120,7 @@ export const LAW_FIRM_PAGE = {
       step: '02',
       title: 'Scope and quote',
       description:
-        'You receive a written scope, timeline and fixed quote. Nothing starts until you approve it.',
+        'You receive a written scope, timeline and fixed quote in USD. Nothing starts until you approve it.',
     },
     {
       step: '03',
@@ -138,14 +138,14 @@ export const LAW_FIRM_PAGE = {
       step: '05',
       title: 'Launch and support',
       description:
-        `We handle go-live and support you for ${SUPPORT_PERIOD}. The optional care plan covers the site after that.`,
+        'We handle go-live and support you for 30 days. The optional care plan covers the site after that.',
     },
   ],
   faqs: [
     {
       question: 'How much does a law firm website cost?',
       answer:
-        `Projects start from ${WEBSITE_STARTING_PRICE} for a 5–8 page website. The exact figure depends on the number of pages and the features you need, and you receive it as a fixed written quote before any work begins.`,
+        `Projects start from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} for a 5–8 page website. The exact figure depends on the number of pages and the features you need, and you receive it as a fixed written quote in USD before any work begins.`,
     },
     {
       question: 'How long does the project take?',

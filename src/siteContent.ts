@@ -2,7 +2,7 @@
  * Shared facts used across the site: contact details, offices, the founder,
  * the current website packages and the commitments made on every project.
  *
- * This file is the single source for package names, the website package starting price,
+ * This file is the single source for package names, regional starting prices,
  * inclusions, revision counts, the support term and enquiry labels. Pages
  * render from it rather than restating a price or a support period, so a
  * change here changes the whole site.
@@ -135,8 +135,8 @@ export const NEXT_STEPS = [
 /* -------------------------------------------------------------------------- */
 
 /** The support period included with every website package. */
-export const SUPPORT_PERIOD = '1 year';
-export const SUPPORT_TERM = `${SUPPORT_PERIOD} of post-launch support`;
+export const SUPPORT_DAYS = 30;
+export const SUPPORT_TERM = `${SUPPORT_DAYS} days of post-launch support`;
 
 export const OWNERSHIP_TERM =
   'You own the domain, hosting account, content and source code of the delivered website.';
@@ -148,14 +148,11 @@ export interface WebsitePackage {
   /** Stable key used in enquiry links: /contact?package=<slug>. */
   slug: string;
   name: string;
-<<<<<<< HEAD
-=======
   /** Starting price in USD. A starting price, never a fixed fee for any scope. */
   from: number;
   /** Independent starting price for the Indian market, in INR. */
   fromInr: number;
   india: Pick<WebsitePackage, 'name' | 'audience' | 'scope' | 'includes' | 'revisionRounds' | 'quoteDrivers' | 'projectType'>;
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   audience: string;
   /** What the starting price is scoped around. */
   scope: string;
@@ -173,8 +170,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
   {
     slug: 'landing-page-sprint',
     name: 'Landing Page Sprint',
-<<<<<<< HEAD
-=======
     from: 1200,
     fromInr: 6999,
     india: {
@@ -194,7 +189,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
       quoteDrivers: 'Extra pages, custom features, copywriting or a premium domain cost extra.',
       projectType: 'Business Website',
     },
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
     audience: 'For an early-stage startup launching or testing one offer.',
     scope: 'One landing page built around a single audience, offer and action.',
     includes: [
@@ -214,8 +208,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
   {
     slug: 'startup-growth-site',
     name: 'Startup Growth Site',
-<<<<<<< HEAD
-=======
     from: 2500,
     fromInr: 15000,
     india: {
@@ -232,7 +224,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
       quoteDrivers: 'Extra pages, copywriting, custom designs and integrations are scoped separately.',
       projectType: 'Business Website',
     },
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
     audience: 'For a startup that needs a complete marketing website.',
     scope: 'A multi-page marketing website. The page list is agreed in the written scope.',
     includes: [
@@ -251,8 +242,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
   {
     slug: 'custom-product-website',
     name: 'Custom Product Website',
-<<<<<<< HEAD
-=======
     from: 5000,
     fromInr: 25000,
     india: {
@@ -269,7 +258,6 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
       quoteDrivers: 'Online stores, payment gateways, booking systems, complex integrations and extra content are quoted separately.',
       projectType: 'Business Website',
     },
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
     audience: 'For a product company whose website has more to explain or connect.',
     scope: 'A scoped product or marketing website with custom structure, content types and integrations.',
     includes: [
@@ -292,8 +280,6 @@ export const [LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, CUSTOM_PRODUCT_PACKA
 export function getPackage(slug: string | null | undefined) {
   return WEBSITE_PACKAGES.find((pkg) => pkg.slug === slug);
 }
-
-export const WEBSITE_STARTING_PRICE = '₹6,999';
 
 export function formatUsd(amount: number) {
   return `$${amount.toLocaleString('en-US')}`;
@@ -398,7 +384,7 @@ export const SUPPORT_DETAIL = `Every website package includes ${SUPPORT_TERM} fo
 
 /** Notes that apply to every package, shown wherever prices are listed. */
 export const PACKAGE_TERMS = [
-  `All website packages start at ${WEBSITE_STARTING_PRICE}. We confirm the final price in writing after reviewing your scope.`,
+  'Regional starting prices in INR for India and USD internationally. The written quote follows a scope review and can be higher.',
   'Timeline agreed after scope review and confirmed in the written quote.',
   'Design is approved before development begins.',
   SUPPORT_DETAIL,
@@ -486,7 +472,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: 'How is the price decided?',
     answer:
-      `All three website packages start at ${WEBSITE_STARTING_PRICE}. The written quote follows a scope review and depends on the number of page templates, who writes the content, the CMS and the integrations involved.`,
+      `The three packages have starting prices in USD: ${WEBSITE_PACKAGES.map((pkg) => `${pkg.name} from ${formatUsd(pkg.from)}`).join(', ')}. The written quote follows a scope review and depends on the number of page templates, who writes the content, the CMS and the integrations involved.`,
     link: { label: 'See what each package includes', href: '/pricing' },
   },
   {
@@ -507,7 +493,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: 'How do you work with clients outside India?',
     answer:
-      `Day-to-day communication runs over email, with WhatsApp or Slack if you prefer, and you get a reply within one working day. ${CALL_HOURS_SENTENCE} Design reviews and approvals happen on shared preview links, so nothing depends on being in the same room.`,
+      `Indian projects are quoted and invoiced in INR; international projects in USD. Day-to-day communication runs over email, with WhatsApp or Slack if you prefer, and you get a reply within one working day. ${CALL_HOURS_SENTENCE} Design reviews and approvals happen on shared preview links, so nothing depends on being in the same room.`,
   },
   {
     question: 'Who will I be contracting with and paying?',

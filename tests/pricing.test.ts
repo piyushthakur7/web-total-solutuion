@@ -1,44 +1,24 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { NextRequest } from 'next/server';
-<<<<<<< HEAD
-import { ADS_BUDGETS, ADS_FAQS, EMPTY_ADS_LEAD, validateAdsLead } from '../src/adsLanding';
-import { EMPTY_LEAD, mailtoFallback } from '../src/lead';
-import { BUDGET_RANGES } from '../src/pricing';
-import { HOME_FAQS, WEBSITE_PACKAGES } from '../src/siteContent';
-=======
 import { resolvePricingMarket, formatPackagePrice, packageAmount, budgetRanges, localizeWebsiteContent, websitePackagesForMarket } from '../src/pricing';
 import { WEBSITE_PACKAGES, HOME_FAQS, SUPPORT_DETAIL } from '../src/siteContent';
 import { EMPTY_LEAD, buildLeadPayload, mailtoFallback, parseLeadPrefill } from '../src/lead';
 import { EMPTY_ADS_LEAD, validateAdsLead, adsLeadMessage, adsFaqs } from '../src/adsLanding';
 import { SERVICES_DATA, serviceForMarket } from '../src/services';
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
 import { POST } from '../app/api/website-enquiry/route';
 
-test('the home and campaign FAQs use the shared website price', () => {
-  for (const faqs of [HOME_FAQS, ADS_FAQS]) {
-    assert.match(JSON.stringify(faqs), /₹6,999/);
-    assert.doesNotMatch(JSON.stringify(faqs), /\$1,200|\$2,500|\$5,000/);
+test('country detection defaults overseas and unknown visitors to international pricing', () => {
+  assert.equal(resolvePricingMarket('IN'), 'india');
+  assert.equal(resolvePricingMarket(' in '), 'india');
+  for (const country of ['US', 'GB', 'AE', 'XX', 'T1', '', null, undefined]) {
+    assert.equal(resolvePricingMarket(country), 'international');
   }
+  assert.equal(resolvePricingMarket('US', 'india'), 'india');
+  assert.equal(resolvePricingMarket('IN', 'international'), 'international');
+  assert.equal(resolvePricingMarket('IN', 'invalid'), 'india');
 });
 
-<<<<<<< HEAD
-test('enquiry forms use the same budget options and package prices', () => {
-  assert.deepEqual(ADS_BUDGETS, ['Under ₹6,999', '₹6,999', 'Above ₹6,999', 'Not sure yet']);
-  assert.deepEqual(ADS_BUDGETS, BUDGET_RANGES);
-  const fields = { ...EMPTY_ADS_LEAD, name: 'Test', email: 'test@example.com', phone: '+91 98765 43210' };
-  for (const budget of ADS_BUDGETS) {
-    assert.deepEqual(validateAdsLead({ ...fields, budget }), {});
-  }
-  assert.ok(validateAdsLead({ ...fields, budget: 'invalid' }).budget);
-  for (const pkg of WEBSITE_PACKAGES) {
-    const mail = mailtoFallback('test@example.com', { ...EMPTY_LEAD, packageSlug: pkg.slug });
-    assert.ok(decodeURIComponent(mail).includes(`${pkg.name} (from ₹6,999)`));
-  }
-});
-
-test('the campaign endpoint uses one price across countries and still accepts an open legacy form', async () => {
-=======
 test('independent Indian package prices coexist with unchanged international prices', () => {
   assert.deepEqual(WEBSITE_PACKAGES.map((pkg) => packageAmount(pkg, 'india')), [6999, 15000, 25000]);
   assert.deepEqual(WEBSITE_PACKAGES.map((pkg) => formatPackagePrice(pkg, 'india')), ['₹6,999', '₹15,000', '₹25,000']);
@@ -89,7 +69,6 @@ test('campaign validation and summary use the same regional budget list', () => 
 });
 
 test('campaign endpoint validates region from country or saved preference before delivery', async () => {
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   const previous = process.env.WEBSITE_ENQUIRY_MODE;
   const originalFetch = globalThis.fetch;
   const messages: string[] = [];
@@ -99,24 +78,17 @@ test('campaign endpoint validates region from country or saved preference before
     return new Response(JSON.stringify({ ok: true }));
   };
   try {
-    for (const [country, cookie, budget] of [
-      ['IN', '', '₹6,999'],
-      ['US', 'wts_pricing_market=international', '₹6,999'],
-      ['GB', 'wts_pricing_market=international', '$1,200 – $2,500'],
-    ]) {
+    for (const [country, cookie, market] of [
+      ['IN', '', 'india'], ['US', 'wts_pricing_market=india', 'india'],
+      ['IN', 'wts_pricing_market=international', 'international'], ['US', '', 'international'],
+    ] as const) {
       const request = new NextRequest('https://example.test/api/website-enquiry', {
         method: 'POST', headers: { 'content-type': 'application/json', 'x-vercel-ip-country': country, cookie },
-        body: JSON.stringify({
-          ...EMPTY_ADS_LEAD, name: 'Test', email: `${messages.length}@example.test`,
-          phone: '+91 98765 43210', budget, startedAt: Date.now() - 5000,
-        }),
+        body: JSON.stringify({ ...EMPTY_ADS_LEAD, name: 'Test', email: `${messages.length}@example.test`, phone: '+91 98765 43210',
+          budget: budgetRanges(market)[1], startedAt: Date.now() - 5000 }),
       });
       assert.equal((await POST(request)).status, 200);
-<<<<<<< HEAD
-      assert.match(messages.at(-1)!, /starting at ₹6,999/);
-=======
       assert.ok(messages.at(-1)!.includes(market === 'india' ? '₹6,999 INR' : '$1,200 USD'));
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
     }
   } finally {
     globalThis.fetch = originalFetch;

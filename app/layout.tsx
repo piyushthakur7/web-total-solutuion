@@ -6,7 +6,8 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "../src/components/SiteChrome";
-import { WEBSITE_STARTING_PRICE } from "../src/siteContent";
+import { getPricingMarket } from "../src/pricing.server";
+import { PricingMarketProvider } from "../src/components/PricingMarket";
 
 const hanken = Hanken_Grotesk({
   subsets: ["latin"],
@@ -99,11 +100,12 @@ export const viewport: Viewport = {
   themeColor: "#f5f8fb",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const market = await getPricingMarket();
   return (
     <html
       lang="en"
@@ -128,7 +130,7 @@ export default function RootLayout({
               image: `${SITE_URL}/og-image.png`,
               telephone: "+91-6291519364",
               email: "info@webtotalsolution.com",
-              priceRange: `From ${WEBSITE_STARTING_PRICE}`,
+              priceRange: "$$",
               address: {
                 "@type": "PostalAddress",
                 streetAddress: "Pachpota, Garia",
@@ -278,7 +280,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <SiteChrome>{children}</SiteChrome>
+        <PricingMarketProvider market={market}><SiteChrome>{children}</SiteChrome></PricingMarketProvider>
       </body>
     </html>
   );

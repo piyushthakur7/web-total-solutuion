@@ -6,12 +6,8 @@
  * Kept free of React and browser APIs so it can be tested directly.
  */
 
-<<<<<<< HEAD
-import { WEBSITE_PACKAGES, WEBSITE_STARTING_PRICE, getPackage } from './siteContent';
-=======
 import { WEBSITE_PACKAGES } from './siteContent';
 import { budgetRanges, formatPackagePrice, pricingCurrency, websitePackageForMarket, type PricingMarket } from './pricing';
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
 
 export const PROJECT_TYPES = [
   'Startup Marketing Website',
@@ -27,6 +23,9 @@ export const PROJECT_TYPES = [
 ] as const;
 
 export type ProjectType = (typeof PROJECT_TYPES)[number];
+
+/** International defaults for existing consumers; forms use budgetRanges(market). */
+export const BUDGET_RANGES = budgetRanges('international');
 
 export interface LeadFields {
   name: string;
@@ -72,20 +71,16 @@ export function validateLead(fields: LeadFields): LeadErrors {
 }
 
 /** The readable summary stored with the lead and sent in the notification. */
-<<<<<<< HEAD
-export function buildLeadMessage(fields: LeadFields, source?: string): string {
-  const pkg = getPackage(fields.packageSlug);
-=======
 export function buildLeadMessage(fields: LeadFields, source?: string, market: PricingMarket = 'international'): string {
   const pkg = websitePackageForMarket(fields.packageSlug, market);
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   return [
     `Name: ${fields.name.trim()}`,
     `Email: ${fields.email.trim()}`,
     fields.phone.trim() ? `Phone / WhatsApp: ${fields.phone.trim()}` : null,
     fields.company.trim() ? `Company / website: ${fields.company.trim()}` : null,
     fields.projectType ? `Project type: ${fields.projectType}` : null,
-    pkg ? `Package: ${pkg.name} (from ${WEBSITE_STARTING_PRICE})` : null,
+    pkg ? `Package: ${pkg.name} (from ${formatPackagePrice(pkg, market)} ${pricingCurrency(market)})` : null,
+    `Website pricing region: ${market === 'india' ? 'India (INR)' : 'International (USD)'}`,
     fields.budget ? `Budget range: ${fields.budget}` : null,
     source ? `Enquiry source: ${source}` : null,
     '',
@@ -102,13 +97,13 @@ export function buildLeadMessage(fields: LeadFields, source?: string, market: Pr
  */
 export function buildLeadPayload(
   fields: LeadFields,
-  context: { key: string; source?: string; pageUrl: string },
+  context: { key: string; source?: string; pageUrl: string; market?: PricingMarket },
 ) {
   return {
     name: fields.name.trim(),
     phone: fields.phone.trim(),
     email: fields.email.trim(),
-    message: buildLeadMessage(fields, context.source),
+    message: buildLeadMessage(fields, context.source, context.market),
     key: context.key,
     source: context.source || 'Website form',
     page_url: context.pageUrl,
@@ -152,9 +147,9 @@ export function contactHref(context: { package?: string; type?: ProjectType; det
 }
 
 /** mailto: fallback offered when the form cannot be delivered. */
-export function mailtoFallback(email: string, fields: LeadFields, source?: string) {
+export function mailtoFallback(email: string, fields: LeadFields, source?: string, market: PricingMarket = 'international') {
   const subject = `Project enquiry from ${fields.name.trim() || 'the website'}`;
   return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-    buildLeadMessage(fields, source),
+    buildLeadMessage(fields, source, market),
   )}`;
 }

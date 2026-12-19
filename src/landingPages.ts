@@ -10,12 +10,8 @@
  * international visitors. Final quotes follow a scope review.
  */
 
-<<<<<<< HEAD
-import { Faq, SUPPORT_PERIOD, SUPPORT_DETAIL, WEBSITE_STARTING_PRICE, CONTRACT_SENTENCE, OWNERSHIP_TERM } from './siteContent';
+import { Faq, SUPPORT_DETAIL, LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, formatUsd, SUPPORT_DAYS, CONTRACT_SENTENCE, OWNERSHIP_TERM } from './siteContent';
 import { CALL_HOURS_SENTENCE } from './callHours';
-=======
-import { Faq, SUPPORT_DETAIL, LANDING_PAGE_PACKAGE, STARTUP_GROWTH_PACKAGE, formatUsd } from './siteContent';
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
 import { ProjectType } from './lead';
 import { HERO_IMAGES } from './stockImages';
 import { Evidence } from './components/EvidenceBlock';
@@ -55,13 +51,11 @@ export interface LandingPageConfig {
   meta: { title: string; description: string; keywords: string[] };
   /** Replaces the default related-page links, which are mostly India pages. */
   related?: { href: string; label: string }[];
-  /** Keeps rupee-priced fields out of this page's enquiry form. */
-  hidePrices?: boolean;
 }
 
 const DOMESTIC_QUOTE = [
-  'See our pricing page for website package details. A five-page company site and a product catalogue are different amounts of work. You receive a written quote in INR after a scope review, with the pages, features, timeline and payment milestones listed.',
-  `Website packages start at ${WEBSITE_STARTING_PRICE}. The final quote depends on the deliverables and agreed scope.`,
+  'Website packages have regional starting prices on the pricing page. A five-page company site and a product catalogue are different amounts of work. You receive a written quote in INR after a scope review, with the pages, features, timeline and payment milestones listed.',
+  'Website package starting prices are in INR for India and USD internationally. The final quote depends on the deliverables and agreed scope.',
 ];
 
 const RANKING_FAQ: Faq = {
@@ -73,10 +67,9 @@ const RANKING_FAQ: Faq = {
 const SUPPORT_FAQ: Faq = { question: 'What support is included after launch?', answer: SUPPORT_DETAIL };
 
 export const LANDING_PAGES: Record<string, LandingPageConfig> = {
-  /** For buyers outside India. No city or rupee framing. */
+  /** For buyers outside India. No city framing. */
   international: {
     slug: 'international',
-    hidePrices: true,
     heroImage: HERO_IMAGES.studio,
     serviceName: 'Next.js Websites for Startups and SaaS',
     projectType: 'Startup Marketing Website',
@@ -87,7 +80,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'You work with', value: 'Piyush Thakur, founder' },
       { label: 'Calls', value: 'UK and EU days, US mornings' },
       { label: 'Ownership', value: 'Domain, hosting and code are yours' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: `${SUPPORT_DAYS} days after launch` },
     ],
     evidence: {
       heading: 'Work you can open and check',
@@ -115,7 +108,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     quote: {
       heading: 'How your quote works',
       paragraphs: [
-        'The quote follows a scope review and depends on the number of page templates, who writes the content, the CMS and the integrations.',
+        `Website packages start at ${formatUsd(LANDING_PAGE_PACKAGE.from)} USD. The quote follows a scope review and depends on the number of page templates, who writes the content, the CMS and the integrations.`,
       ],
     },
     faqHeading: 'Questions from clients abroad',
@@ -156,7 +149,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Office', value: 'Pachpota, Garia, Kolkata 700152' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
       { label: 'Design', value: 'Approved before development' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'A Kolkata business we built for',
@@ -234,7 +227,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'How much does website development cost in Kolkata?',
         answer:
-          'It depends on the number of pages, how much custom design is involved and the features you need. See the pricing page for package details. After a scope review you receive a written quote in INR, so you know the full cost before work begins.',
+          'It depends on the number of pages, how much custom design is involved and the features you need. See the pricing page for regional package starting prices. After a scope review you receive a written quote in INR, so you know the full cost before work begins.',
       },
       {
         question: 'How long does it take to build a website?',
@@ -286,7 +279,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Office', value: 'Rohini Sector 19, Delhi 110042' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
       { label: 'Design', value: 'Approved before development' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'Delhi NCR businesses we built for',
@@ -334,7 +327,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
           { title: 'Who owns the domain and code?', description: 'They should be registered to your business, not held in the agency’s account.' },
           { title: 'What exactly is included?', description: 'A page count, a feature list and who supplies the content.' },
           { title: 'What search setup is done?', description: 'Metadata, sitemap and Search Console at minimum.' },
-          { title: 'How long does support last?', description: `And what it covers. Ours is ${SUPPORT_PERIOD} of fixes, small content changes and technical help.` },
+          { title: 'How long does support last?', description: 'And what it covers. Ours is 30 days of fixes, small content changes and technical help.' },
         ],
       },
     ],
@@ -354,7 +347,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'How much does website development cost in Delhi?',
         answer:
-          'It depends on the pages, the level of custom design and the features. See the pricing page for package details. After a scope review you receive a written quote in INR listing everything included, and the figure does not change unless the scope does.',
+          'It depends on the pages, the level of custom design and the features. See the pricing page for regional package starting prices. After a scope review you receive a written quote in INR listing everything included, and the figure does not change unless the scope does.',
       },
       {
         question: 'Why do website quotes in Delhi vary so much?',
@@ -403,7 +396,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Offices', value: 'Kolkata and Delhi' },
       { label: 'Pricing', value: 'Written quote after scope review' },
       { label: 'Ownership', value: 'Domain, hosting and code in your name' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'Work you can open and check',
@@ -437,7 +430,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
           { title: 'Responsive build', description: 'Mobile-first pages with forms and the integrations in the scope.' },
           { title: 'Search setup', description: 'Metadata, structured data, sitemap, analytics and Search Console.' },
           { title: 'Launch in your accounts', description: 'Domain, hosting and SSL set up in your name, with the code handed over.' },
-          { title: 'Support', description: `${SUPPORT_PERIOD} of fixes, small content changes and technical help.` },
+          { title: 'Support', description: '30 days of fixes, small content changes and technical help.' },
         ],
         note: 'Copywriting, e-commerce, a CMS and third-party integrations are added where the scope calls for them.',
       },
@@ -446,7 +439,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       heading: 'Where our clients are',
       items: [
         { title: 'Offices', values: ['Kolkata', 'Delhi'] },
-        { title: 'Remote', values: ['Across India', 'International clients'] },
+        { title: 'Remote', values: ['Across India', 'International clients, quoted in USD'] },
       ],
     },
     quote: { heading: 'Website development cost in India', paragraphs: DOMESTIC_QUOTE },
@@ -455,7 +448,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'How much does website development cost in India?',
         answer:
-          `It depends on the number of pages, the custom design involved and the features. Domestic projects are quoted in INR in writing after a scope review. Our startup website packages start at ${WEBSITE_STARTING_PRICE}.`,
+          `It depends on the number of pages, the custom design involved and the features. Domestic projects are quoted in INR in writing after a scope review. Our published starting prices for startup website packages start from ${formatUsd(LANDING_PAGE_PACKAGE.from)}.`,
         link: { label: 'See the packages', href: '/pricing' },
       },
       {
@@ -570,7 +563,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     quote: {
       heading: 'Next.js project cost',
       paragraphs: [
-        'A marketing website on Next.js is covered by our website packages, with a written quote in INR after a scope review.',
+        'A marketing website on Next.js is covered by our website packages, with starting prices in USD on the pricing page. Domestic projects are quoted in INR after a scope review.',
         'Applications and SaaS products are quoted after discovery, from the list of flows, roles and integrations. Hosting is billed by the provider to your own account.',
       ],
     },
@@ -630,15 +623,10 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     h1: 'Business and startup website development',
     lead: 'A multi-page marketing website that explains what you offer, shows why you are credible and leads visitors to one next step.',
     facts: [
-<<<<<<< HEAD
-      { label: 'Package', value: `Startup Growth Site, from ${WEBSITE_STARTING_PRICE}` },
-      { label: 'Revisions', value: '3 rounds' },
-=======
       { label: 'Package', value: `Startup Growth Site, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD` },
       { label: 'Revisions', value: 'Listed in your package and written quote' },
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
       { label: 'Timeline', value: 'Agreed after scope review' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'A business website, explained',
@@ -684,7 +672,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     quote: {
       heading: 'Scope and quote',
       paragraphs: [
-        `The Startup Growth Site starts at ${WEBSITE_STARTING_PRICE}. The quote depends on the number of page templates, CMS content types, copywriting, migration from an existing site and integrations.`,
+        `The Startup Growth Site starts at ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD. The quote depends on the number of page templates, CMS content types, copywriting, migration from an existing site and integrations.`,
         'Indian businesses are quoted in INR after a scope review. The timeline is agreed at the same time and written into the quote.',
       ],
     },
@@ -715,7 +703,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     meta: {
       title: 'Business Website Development Company | Web Total Solution',
       description:
-        `Business and startup website development: messaging, design and a responsive build with CMS where scoped. Startup Growth Site from ${WEBSITE_STARTING_PRICE}.`,
+        `Business and startup website development: messaging, design and a responsive build with CMS where scoped. Startup Growth Site from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD.`,
       keywords: [
         'business website development',
         'professional website design company',
@@ -738,7 +726,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Starts with', value: 'A review of the current site' },
       { label: 'Pricing', value: 'Written quote after scope review' },
       { label: 'Launch', value: 'Built on a preview, switched after approval' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'About the examples on this page',
@@ -779,7 +767,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       heading: 'Scope and quote',
       paragraphs: [
         'A redesign is quoted after the review, because the cost depends on the number of pages, how much content is rewritten and what is being migrated.',
-        `For a startup marketing site, the Startup Growth Site package from ${WEBSITE_STARTING_PRICE} is the usual reference point.`,
+        `For a startup marketing site, the Startup Growth Site package from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD is the usual reference point. Indian businesses are quoted in INR.`,
       ],
     },
     faqHeading: 'Website redesign: questions',
@@ -837,7 +825,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Examples', value: 'Saanshika Ethnics, Rentzora' },
       { label: 'Pricing', value: 'Written quote after scope review' },
       { label: 'Accounts', value: 'Gateway and store in your name' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'Two stores that are live today',
@@ -934,7 +922,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Studio', value: 'Offices in Kolkata and Delhi' },
       { label: 'Working with Mumbai', value: 'Remote: calls, WhatsApp and shared previews' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'Work of the kind Mumbai businesses commission',
@@ -1007,7 +995,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'How much does website development cost in Mumbai?',
         answer:
-          'It depends on the pages, the level of custom design and the features. See the pricing page for package details. After a scope review you receive a written quote in INR, so you know the full cost before work begins.',
+          'It depends on the pages, the level of custom design and the features. See the pricing page for regional package starting prices. After a scope review you receive a written quote in INR, so you know the full cost before work begins.',
       },
       {
         question: 'Can a studio outside Mumbai understand my market?',
@@ -1050,7 +1038,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Studio', value: 'Offices in Kolkata and Delhi' },
       { label: 'Working with Pune', value: 'Remote: calls, WhatsApp and shared previews' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'Work of the kind Pune companies commission',
@@ -1122,7 +1110,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'How much does website development cost in Pune?',
         answer:
-          'It depends on the pages, the custom design and the features. See the pricing page for package details. After a scope review you receive a written quote in INR listing what is included.',
+          'It depends on the pages, the custom design and the features. See the pricing page for regional package starting prices. After a scope review you receive a written quote in INR listing what is included.',
       },
       {
         question: 'I manufacture components. Do I need an online store?',
@@ -1165,7 +1153,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Studio', value: 'Offices in Kolkata and Delhi' },
       { label: 'Working with Hyderabad', value: 'Remote: calls, WhatsApp and shared previews' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'A pharma website we built',
@@ -1237,7 +1225,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'How much does website development cost in Hyderabad?',
         answer:
-          'It depends on the number of pages, the custom design and the features. See the pricing page for package details. After a scope review you receive a written quote in INR, so you know the full cost before work begins.',
+          'It depends on the number of pages, the custom design and the features. See the pricing page for regional package starting prices. After a scope review you receive a written quote in INR, so you know the full cost before work begins.',
       },
       {
         question: 'Have you built a website for a pharmaceutical company?',
@@ -1280,8 +1268,8 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     facts: [
       { label: 'Studio', value: 'Offices in Kolkata and Delhi' },
       { label: 'Working with Bengaluru', value: 'Remote: calls, WhatsApp and shared previews' },
-      { label: 'Startup packages', value: `From ${WEBSITE_STARTING_PRICE}` },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Startup packages', value: 'Published USD starting prices' },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'A product we designed and built ourselves',
@@ -1344,8 +1332,8 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     quote: {
       heading: 'Website development cost in Bengaluru',
       paragraphs: [
-        'You can compare our startup website packages on the pricing page. A starting price covers a defined scope; features, integrations and content work above it are quoted in writing.',
-        'We confirm the final price in writing after reviewing the scope. Product and SaaS builds are scoped after discovery.',
+        'Our regional starting prices for startup websites are on the pricing page, so you can compare packages before talking to anyone. A starting price covers a defined scope; features, integrations and content work above it are quoted in writing.',
+        'Indian projects are quoted in INR and international projects in USD after a scope review. Product and SaaS builds are scoped after discovery.',
       ],
     },
     faqHeading: 'Website development for Bengaluru startups: questions',
@@ -1358,7 +1346,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'How much does a startup website cost?',
         answer:
-          `Our startup website packages start at ${WEBSITE_STARTING_PRICE}, with the inclusions listed on the pricing page. What moves a quote above the starting price is stated for each package.`,
+          `Our published starting prices for startup website packages start from ${formatUsd(LANDING_PAGE_PACKAGE.from)}, with the inclusions listed on the pricing page. What moves a quote above the starting price is stated for each package. Indian projects are quoted in INR.`,
         link: { label: 'See the packages', href: '/pricing' },
       },
       {
@@ -1402,7 +1390,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'Nearest office', value: 'Rohini Sector 19, Delhi 110042' },
       { label: 'Working with Noida', value: 'Calls, WhatsApp and shared previews' },
       { label: 'Pricing', value: 'Written quote in INR after scope review' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'Delhi NCR sites we built',
@@ -1450,7 +1438,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
           { title: 'Who owns the domain and code?', description: 'They should be registered to your business, not held in the agency’s account.' },
           { title: 'What is in scope?', description: 'A page count, a feature list and who supplies the content.' },
           { title: 'What search setup is done?', description: 'Metadata, sitemap and Search Console at minimum.' },
-          { title: 'How long does support last?', description: `And what it covers. Ours is ${SUPPORT_PERIOD} of fixes, small content changes and technical help.` },
+          { title: 'How long does support last?', description: 'And what it covers. Ours is 30 days of fixes, small content changes and technical help.' },
         ],
       },
     ],
@@ -1476,7 +1464,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       {
         question: 'How much does website development cost in Noida?',
         answer:
-          'It depends on the pages, the custom design and the features. See the pricing page for package details. After a scope review you receive a written quote in INR listing everything included, and the figure does not change unless the scope does.',
+          'It depends on the pages, the custom design and the features. See the pricing page for regional package starting prices. After a scope review you receive a written quote in INR listing everything included, and the figure does not change unless the scope does.',
       },
       {
         question: 'I run a manufacturing or export business. Do I need an online store?',
@@ -1522,10 +1510,10 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     h1: 'SaaS website design and development',
     lead: 'A marketing website for a software product: what it does, who it is for, what it costs and how to start. Designed and built by a studio that markets a SaaS product of its own.',
     facts: [
-      { label: 'Package', value: `Startup Growth Site, from ${WEBSITE_STARTING_PRICE}` },
+      { label: 'Package', value: `Startup Growth Site, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD` },
       { label: 'Our own product', value: 'WTS CRM, at wtscrm.com' },
       { label: 'Stack', value: 'Next.js, React, TypeScript' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'We market a SaaS product of our own',
@@ -1573,13 +1561,8 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     quote: {
       heading: 'SaaS website cost',
       paragraphs: [
-<<<<<<< HEAD
-        `The Startup Growth Site fits most SaaS marketing sites. Choose the Custom Product Website for interactive product explanations, several content types or integrations. Both start at ${WEBSITE_STARTING_PRICE} with a written quote after scope review.`,
-        `A pre-launch product that needs one page and a waitlist can start with the Landing Page Sprint, from ${WEBSITE_STARTING_PRICE}.`,
-=======
         `A SaaS marketing website is usually the Startup Growth Site, from ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD. Interactive product explanations, several content types and custom integrations are scoped separately in the written quote.`,
         'For a pre-launch product that needs one page and a waitlist, ask about the standalone landing page service. Website packages and regional starting prices are shown on the pricing page.',
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
       ],
     },
     faqHeading: 'SaaS websites: questions',
@@ -1617,7 +1600,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     meta: {
       title: 'SaaS Website Design & Development Agency | Web Total Solution',
       description:
-        `SaaS website design and development: positioning, product and pricing pages, and a Next.js build. From the studio that markets its own SaaS product. From ${WEBSITE_STARTING_PRICE}.`,
+        `SaaS website design and development: positioning, product and pricing pages, and a Next.js build. From the studio that markets its own SaaS product. From ${formatUsd(STARTUP_GROWTH_PACKAGE.from)} USD.`,
       keywords: [
         'saas website design',
         'saas website design agency',
@@ -1693,7 +1676,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
     quote: {
       heading: 'React development cost',
       paragraphs: [
-        'A React marketing website is covered by our website packages, with a written quote in INR after a scope review.',
+        'A React marketing website is covered by our website packages, with starting prices in USD on the pricing page. Indian businesses receive a written quote in INR after a scope review.',
         'Portals, dashboards and applications are quoted after discovery, from the screens, roles, integrations and data they involve. Hosting is billed by the provider to your own account.',
       ],
     },
@@ -1754,7 +1737,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       { label: 'For', value: 'Schools, institutes, academies and edtech' },
       { label: 'Main action', value: 'Admission enquiry, demo class or sign-up' },
       { label: 'Pricing', value: 'Written quote after scope review' },
-      { label: 'Support', value: `${SUPPORT_PERIOD} after launch` },
+      { label: 'Support', value: '30 days after launch' },
     ],
     evidence: {
       heading: 'A school and a test platform, both live',
@@ -1796,7 +1779,7 @@ export const LANDING_PAGES: Record<string, LandingPageConfig> = {
       heading: 'Education website cost',
       paragraphs: [
         'A school or institute website is quoted after a scope review, in INR for Indian institutions, with the pages, features, timeline and payment milestones listed. The price depends mainly on the number of pages, whether staff need a CMS for notices, and integrations such as fee payments.',
-        'An online test or course platform with accounts and payments is a web application and is scoped separately after discovery. Website package details are available on the pricing page.',
+        'An online test or course platform with accounts and payments is a web application and is scoped separately after discovery. Our regional starting prices for website packages are on the pricing page.',
       ],
     },
     faqHeading: 'Education websites: questions',

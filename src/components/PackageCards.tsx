@@ -1,19 +1,11 @@
 import React from "react";
-<<<<<<< HEAD
-=======
 import { getPricingMarket } from "../pricing.server";
 import { formatPackagePrice, pricingCurrency, websitePackagesForMarket } from "../pricing";
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import {
   CTA,
   SUPPORT_TERM,
-<<<<<<< HEAD
-  WEBSITE_PACKAGES,
-  WEBSITE_STARTING_PRICE,
-=======
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   revisionLabel,
 } from "../siteContent";
 import { contactHref } from "../lead";
@@ -23,7 +15,7 @@ import { contactHref } from "../lead";
  * `detailed` (the pricing page) lists every inclusion; the summary version
  * shows the audience, scope and starting price.
  */
-export default function PackageCards({
+export default async function PackageCards({
   detailed = false,
   only,
 }: {
@@ -31,15 +23,9 @@ export default function PackageCards({
   /** Show a single package by slug, e.g. on a service page. */
   only?: string;
 }) {
-<<<<<<< HEAD
-  const packages = only
-    ? WEBSITE_PACKAGES.filter((pkg) => pkg.slug === only)
-    : WEBSITE_PACKAGES;
-=======
   const market = await getPricingMarket();
   const available = websitePackagesForMarket(market);
   const packages = only ? available.filter((pkg) => pkg.slug === only) : available;
->>>>>>> 975926e32cf2b95e321fb0a597130c2d840e15d0
   return (
     <div
       className={`grid items-stretch gap-5 ${packages.length > 1 ? "lg:grid-cols-3" : "max-w-xl"}`}
@@ -62,8 +48,9 @@ export default function PackageCards({
             <p className="mt-6">
               <span className={`text-sm ${muted}`}>From </span>
               <span className="font-display text-[2.6rem] leading-none tracking-[-0.04em]">
-                {WEBSITE_STARTING_PRICE}
+                {formatPackagePrice(pkg, market)}
               </span>
+              <span className={`text-sm ${muted}`}> {pricingCurrency(market)}</span>
             </p>
             <p className={`mt-4 border-t pt-4 text-sm leading-relaxed ${rule}`}>
               {pkg.scope}

@@ -12,7 +12,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { codeLines } from "./StudioPrimitives";
-import { CTA, SUPPORT_PERIOD } from "../siteContent";
+import { CTA } from "../siteContent";
 
 const services = [
   {
@@ -52,7 +52,7 @@ const services = [
   },
   {
     title: "Launch & support",
-    detail: `${SUPPORT_PERIOD} included`,
+    detail: "30 days included",
     icon: Rocket,
     href: "/contact",
     position: "launch",

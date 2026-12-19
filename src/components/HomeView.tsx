@@ -253,7 +253,7 @@ export default function HomeView() {
         <div className="studio-container">
           <SectionHeading
             heading="Three packages, priced from"
-            intro="We confirm the final price in writing after reviewing your scope."
+            intro="Each has a regional starting price. The written quote follows a scope review and depends on page templates, content, CMS and integrations."
           />
           <div className="mt-10">
             <PackageCards />
